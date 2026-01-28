@@ -14,7 +14,7 @@ public class Luke {
         System.out.println("Hello from\n" + logo);
 
         Scanner in = new Scanner(System.in);
-        ArrayList<String> tasks = new ArrayList<>();
+        ArrayList<Task> tasks = new ArrayList<>();
 
         System.out.println(LINE);
         System.out.println("Hello! I'm Luke");
@@ -34,7 +34,7 @@ public class Luke {
             if(input.equals("list")){
                 System.out.println(LINE);
                 int index = 1;
-                for (String task: tasks){
+                for (Task task: tasks){
                     System.out.println(" " + index + ". " + task);
                     index++;
                 }
@@ -42,7 +42,32 @@ public class Luke {
                 continue;
             }
 
-            tasks.add(input); // add task
+            if (input.startsWith("mark ")) {
+                int taskNumber = Integer.parseInt(input.substring(5));
+                Task task = tasks.get(taskNumber - 1);
+                task.markDone();
+
+                System.out.println(LINE);
+                System.out.println(" Nice! I've marked this task as done:");
+                System.out.println("   " + task);
+                System.out.println(LINE);
+                continue;
+            }
+
+            if (input.startsWith("unmark ")) {
+                int taskNumber = Integer.parseInt(input.substring(7));
+                Task task = tasks.get(taskNumber - 1);
+                task.unmarkDone();
+
+                System.out.println(LINE);
+                System.out.println(" OK! I've marked this task as not done yet:");
+                System.out.println("   " + task);
+                System.out.println(LINE);
+                continue;
+            }
+
+            Task task = new Task(input);
+            tasks.add(task); // add task
             System.out.println(LINE);
             System.out.println(" added:  " + input);
             System.out.println(LINE);
