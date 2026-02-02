@@ -121,7 +121,7 @@ public class Luke {
     }
 
     private static Task parseEvent(String input) {
-        String rest = input.substring(5).trim();
+        String rest = input.substring("event".length()).trim();
 
         String[] parts = rest.split(" /from | /to ");
 
@@ -133,12 +133,12 @@ public class Luke {
     }
 
     private static Task parseTodo(String input) {
-        String description = input.substring(4).trim();
+        String description = input.substring("todo".length()).trim();
         return new Todo(description);
     }
 
     private static Task parseDeadline(String input) {
-        String rest = input.substring(8).trim();
+        String rest = input.substring("deadline".length()).trim();
         String[] parts = rest.split(" /by ", 2);
 
         String description = parts[0].trim();
