@@ -1,5 +1,5 @@
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Luke {
     private static final String LINE =
@@ -21,20 +21,20 @@ public class Luke {
         System.out.println("What can I do for you?");
         System.out.println(LINE);
 
-        while(true){
+        while (true) {
             String input = in.nextLine();
 
-            if (input.equals("bye")){
+            if (input.equals("bye")) {
                 System.out.println(LINE);
                 System.out.println(" Bye. Hope to see you again soon!");
                 System.out.println(LINE);
                 break;
             }
 
-            if(input.equals("list")){
+            if (input.equals("list")) {
                 System.out.println(LINE);
                 int index = 1;
-                for (Task task: tasks){
+                for (Task task : tasks) {
                     System.out.println(" " + index + ". " + task);
                     index++;
                 }

@@ -6,16 +6,16 @@ public class Task {
         this.description = description;
     }
 
-    public void markDone(){
+    public void markDone() {
         isDone = true;
     }
 
-    public void unmarkDone(){
+    public void unmarkDone() {
         isDone = false;
     }
 
-    public String toString(){
-        if (isDone){
+    public String toString() {
+        if (isDone) {
             return "[X] " + description;
         } else {
             return "[ ] " + description;
