@@ -2,6 +2,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Luke {
+    public static final int UNMARK_INDEX = 7;
+    public static final int MARK_INDEX = 5;
+
     private static final String LINE =
             "    ________________________________________________________";
     private static final String SPACE =
@@ -71,9 +74,10 @@ public class Luke {
     }
 
     private static void executeUnmark(String input, ArrayList<Task> tasks) {
-        int taskNumber = Integer.parseInt(input.substring(7));
+        int taskNumber = Integer.parseInt(input.substring(UNMARK_INDEX));
         Task task = tasks.get(taskNumber - 1);
         task.unmarkDone();
+
 
         System.out.println(LINE);
         System.out.println(SPACE + " OK! I've marked this task as not done yet:");
@@ -82,7 +86,7 @@ public class Luke {
     }
 
     private static void executeMark(String input, ArrayList<Task> tasks) {
-        int taskNumber = Integer.parseInt(input.substring(5));
+        int taskNumber = Integer.parseInt(input.substring(MARK_INDEX));
         Task task = tasks.get(taskNumber - 1);
         task.markDone();
 
