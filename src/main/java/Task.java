@@ -1,5 +1,5 @@
 public class Task {
-    private String description;
+    private final String description;
     private boolean isDone;
 
     public Task(String description) {
@@ -14,6 +14,7 @@ public class Task {
         isDone = false;
     }
 
+    @Override
     public String toString() {
         if (isDone) {
             return "[X] " + description;

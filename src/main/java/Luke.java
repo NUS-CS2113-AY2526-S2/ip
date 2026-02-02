@@ -7,7 +7,6 @@ public class Luke {
     private static final String SPACE =
             "    ";
 
-
     public static void main(String[] args) {
         String logo = " ____        _        \n"
                 + "|  _ \\ _   _| | _____ \n"
@@ -22,39 +21,52 @@ public class Luke {
         executeIntro();
 
         while (true) {
-            String input = in.nextLine();
+            String input = in.nextLine().trim();
+            String command = input.split(" ")[0];
 
-            if (input.equals("bye")) {
+            switch (command) {
+            case "bye":
                 executeBye();
-                break;
-            }
-
-            if (input.equals("list")) {
+                return;
+            case "list":
                 executeList(tasks);
                 continue;
-            }
-
-            if (input.startsWith("mark ")) {
+            case "mark":
                 executeMark(input, tasks);
                 continue;
-            }
-
-            if (input.startsWith("unmark ")) {
+            case "unmark":
                 executeUnmark(input, tasks);
                 continue;
+            case "todo": {
+                Task t = parseTodo(input);
+                tasks.add(t);
+                executeAddedResponse(t, tasks.size());
+                continue;
             }
-
-            Task task = new Task(input);
-            tasks.add(task); // add task
-            executeAddedResponse(input);
+            case "deadline": {
+                Task t = parseDeadline(input);
+                tasks.add(t);
+                executeAddedResponse(t, tasks.size());
+                continue;
+            }
+            case "event": {
+                Task t = parseEvent(input);
+                tasks.add(t);
+                executeAddedResponse(t, tasks.size());
+                continue;
+            }
+            default:
+                System.out.println("    Sorry, I don't understand that command.");
+            }
         }
-
 
     }
 
-    private static void executeAddedResponse(String input) {
+    private static void executeAddedResponse(Task task, int size) {
         System.out.println(LINE);
-        System.out.println(SPACE + " added:  " + input);
+        System.out.println(SPACE + " Got it. I've added this task: ");
+        System.out.println(SPACE + "   " + task);
+        System.out.println(SPACE + " Now you have " + size + " tasks in the list");
         System.out.println(LINE);
     }
 
@@ -89,11 +101,15 @@ public class Luke {
 
     private static void executeList(ArrayList<Task> tasks) {
         System.out.println(LINE);
-        System.out.println(SPACE + "Here are the tasks in your list:");
-        int index = 1;
-        for (Task task : tasks) {
-            System.out.println(SPACE + index + ". " + task);
-            index++;
+        if (tasks.isEmpty()) {
+            System.out.println(SPACE + "Your list is empty");
+        } else {
+            System.out.println(SPACE + " Here are the tasks in your list:");
+            int index = 1;
+            for (Task task : tasks) {
+                System.out.println(SPACE + " " + index + ". " + task);
+                index++;
+            }
         }
         System.out.println(LINE);
     }
@@ -102,5 +118,32 @@ public class Luke {
         System.out.println(LINE);
         System.out.println(SPACE + " Bye. Hope to see you again soon!");
         System.out.println(LINE);
+    }
+
+    private static Task parseEvent(String input) {
+        String rest = input.substring(5).trim();
+
+        String[] parts = rest.split(" /from | /to ");
+
+        String description = parts[0].trim();
+        String from = parts[1].trim();
+        String to = parts[2].trim();
+
+        return new Event(description, from, to);
+    }
+
+    private static Task parseTodo(String input) {
+        String description = input.substring(4).trim();
+        return new Todo(description);
+    }
+
+    private static Task parseDeadline(String input) {
+        String rest = input.substring(8).trim();
+        String[] parts = rest.split(" /by ", 2);
+
+        String description = parts[0].trim();
+        String by = parts[1].trim();
+
+        return new Deadline(description, by);
     }
 }
