@@ -65,6 +65,12 @@ public class Luke {
 
     }
 
+    /**
+     * Prints the confirmation message after a task is added.
+     *
+     * @param task The task that was added.
+     * @param size The total number of tasks after adding.
+     */
     private static void executeAddedResponse(Task task, int size) {
         System.out.println(LINE);
         System.out.println(SPACE + " Got it. I've added this task: ");
@@ -73,6 +79,12 @@ public class Luke {
         System.out.println(LINE);
     }
 
+    /**
+            * Unmarks the specified task as not done, based on the user input.
+     *
+             * @param input Full user command (e.g., "unmark 2").
+            * @param tasks Current list of tasks.
+     */
     private static void executeUnmark(String input, ArrayList<Task> tasks) {
         int taskNumber = Integer.parseInt(input.substring(UNMARK_INDEX));
         Task task = tasks.get(taskNumber - 1);
@@ -85,6 +97,12 @@ public class Luke {
         System.out.println(LINE);
     }
 
+    /**
+     * Marks the specified task as done, based on the user input.
+     *
+     * @param input Full user command (e.g., "mark 2").
+     * @param tasks Current list of tasks.
+     */
     private static void executeMark(String input, ArrayList<Task> tasks) {
         int taskNumber = Integer.parseInt(input.substring(MARK_INDEX));
         Task task = tasks.get(taskNumber - 1);
@@ -96,6 +114,7 @@ public class Luke {
         System.out.println(LINE);
     }
 
+    /** Prints the greeting shown at the start of the program. */
     private static void executeIntro() {
         System.out.println(LINE);
         System.out.println(SPACE + "Hello! I'm Luke");
@@ -103,6 +122,11 @@ public class Luke {
         System.out.println(LINE);
     }
 
+    /**
+     * Prints all tasks currently stored in the list.
+     *
+     * @param tasks Current list of tasks.
+     */
     private static void executeList(ArrayList<Task> tasks) {
         System.out.println(LINE);
         if (tasks.isEmpty()) {
@@ -118,12 +142,20 @@ public class Luke {
         System.out.println(LINE);
     }
 
+    /** Prints the goodbye message and divider lines. */
     private static void executeBye() {
         System.out.println(LINE);
         System.out.println(SPACE + " Bye. Hope to see you again soon!");
         System.out.println(LINE);
     }
 
+    /**
+     * Parses an "event" command into an {@link Event} task.
+     * Expected format: event <desc> /from <start> /to <end>
+     *
+     * @param input Full user command.
+     * @return An {@link Event} representing the parsed input.
+     */
     private static Task parseEvent(String input) {
         String rest = input.substring("event".length()).trim();
 
@@ -136,11 +168,25 @@ public class Luke {
         return new Event(description, from, to);
     }
 
+    /**
+     * Parses a "todo" command into a {@link Todo} task.
+     * Expected format: todo <desc>
+     *
+     * @param input Full user command.
+     * @return A {@link Todo} representing the parsed input.
+     */
     private static Task parseTodo(String input) {
         String description = input.substring("todo".length()).trim();
         return new Todo(description);
     }
 
+    /**
+     * Parses a "deadline" command into a {@link Deadline} task.
+     * Expected format: deadline <desc> /by <time>
+     *
+     * @param input Full user command.
+     * @return A {@link Deadline} representing the parsed input.
+     */
     private static Task parseDeadline(String input) {
         String rest = input.substring("deadline".length()).trim();
         String[] parts = rest.split(" /by ", 2);
