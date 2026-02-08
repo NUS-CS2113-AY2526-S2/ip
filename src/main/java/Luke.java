@@ -20,42 +20,60 @@ public class Luke {
             String input = in.nextLine().trim();
             String command = input.split(" ")[0];
 
-            switch (command) {
-            case "bye":
-                executeBye();
-                return;
-            case "list":
-                executeList(tasks);
-                continue;
-            case "mark":
-                executeMark(input, tasks);
-                continue;
-            case "unmark":
-                executeUnmark(input, tasks);
-                continue;
-            case "todo": {
-                Task t = parseTodo(input);
-                tasks.add(t);
-                executeAddedResponse(t, tasks.size());
-                continue;
-            }
-            case "deadline": {
-                Task t = parseDeadline(input);
-                tasks.add(t);
-                executeAddedResponse(t, tasks.size());
-                continue;
-            }
-            case "event": {
-                Task t = parseEvent(input);
-                tasks.add(t);
-                executeAddedResponse(t, tasks.size());
-                continue;
-            }
-            default:
-                System.out.println("    Sorry, I don't understand that command.");
+            try {
+                switch (command) {
+                case "bye":
+                    executeBye();
+                    return;
+                case "list":
+                    executeList(tasks);
+                    continue;
+                case "mark":
+                    executeMark(input, tasks);
+                    continue;
+                case "unmark":
+                    executeUnmark(input, tasks);
+                    continue;
+                case "todo": {
+
+                    Task t = parseTodo(input);
+                    tasks.add(t);
+                    executeAddedResponse(t, tasks.size());
+                    continue;
+                }
+                case "deadline": {
+
+                    Task t = parseDeadline(input);
+                    tasks.add(t);
+                    executeAddedResponse(t, tasks.size());
+                    continue;
+                }
+                case "event": {
+
+                    Task t = parseEvent(input);
+                    tasks.add(t);
+                    executeAddedResponse(t, tasks.size());
+                    continue;
+                }
+                default:
+                    throw new LukeException(
+                            "OOPS!!! I'm sorry, but I don't know what that means :-("
+                    );
+                }
+            } catch (LukeException e) {
+                receiveError(e.getMessage());
             }
         }
 
+    }
+
+    /**
+     * Format Error Message
+     */
+    private static void receiveError(String e) {
+        System.out.println(LINE);
+        System.out.println(SPACE + "  " + e);
+        System.out.println(LINE);
     }
 
     /**
@@ -73,10 +91,10 @@ public class Luke {
     }
 
     /**
-            * Unmarks the specified task as not done, based on the user input.
+     * Unmarks the specified task as not done, based on the user input.
      *
-             * @param input Full user command (e.g., "unmark 2").
-            * @param tasks Current list of tasks.
+     * @param input Full user command (e.g., "unmark 2").
+     * @param tasks Current list of tasks.
      */
     private static void executeUnmark(String input, ArrayList<Task> tasks) {
         int taskNumber = Integer.parseInt(input.substring(UNMARK_INDEX));
@@ -107,7 +125,9 @@ public class Luke {
         System.out.println(LINE);
     }
 
-    /** Prints the greeting shown at the start of the program. */
+    /**
+     * Prints the greeting shown at the start of the program.
+     */
     private static void executeIntro() {
         System.out.println(LINE);
         System.out.println(SPACE + "Hello! I'm Luke");
@@ -135,7 +155,9 @@ public class Luke {
         System.out.println(LINE);
     }
 
-    /** Prints the goodbye message and divider lines. */
+    /**
+     * Prints the goodbye message and divider lines.
+     */
     private static void executeBye() {
         System.out.println(LINE);
         System.out.println(SPACE + " Bye. Hope to see you again soon!");
@@ -149,8 +171,11 @@ public class Luke {
      * @param input Full user command.
      * @return An {@link Event} representing the parsed input.
      */
-    private static Task parseEvent(String input) {
+    private static Task parseEvent(String input) throws LukeException {
         String rest = input.substring("event".length()).trim();
+        if (rest.isEmpty()) {
+            throw new LukeException("OOPS!!! The description of an event cannot be empty.");
+        }
 
         String[] parts = rest.split(" /from | /to ");
 
@@ -168,8 +193,11 @@ public class Luke {
      * @param input Full user command.
      * @return A {@link Todo} representing the parsed input.
      */
-    private static Task parseTodo(String input) {
+    private static Task parseTodo(String input) throws LukeException {
         String description = input.substring("todo".length()).trim();
+        if (description.isEmpty()) {
+            throw new LukeException("OOPS!!! The description of todo cannot be empty.");
+        }
         return new Todo(description);
     }
 
@@ -180,8 +208,11 @@ public class Luke {
      * @param input Full user command.
      * @return A {@link Deadline} representing the parsed input.
      */
-    private static Task parseDeadline(String input) {
+    private static Task parseDeadline(String input) throws LukeException {
         String rest = input.substring("deadline".length()).trim();
+        if (rest.isEmpty()) {
+            throw new LukeException("OOPS!!! The description of deadline cannot be empty.");
+        }
         String[] parts = rest.split(" /by ", 2);
 
         String description = parts[0].trim();
@@ -189,4 +220,5 @@ public class Luke {
 
         return new Deadline(description, by);
     }
+
 }
