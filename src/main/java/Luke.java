@@ -91,36 +91,36 @@ public class Luke {
     }
 
     /**
+     * Marks the specified task as done, based on the user input.
+     *
+     * @param input Full user command (e.g., "mark 2").
+     * @param tasks Current list of tasks.
+     */
+    private static void executeMark(String input, ArrayList<Task> tasks) throws LukeException {
+        int taskNumber = parseTaskIndex(input, tasks, "mark");
+        Task task = tasks.get(taskNumber - 1);
+        task.markDone();
+
+        System.out.println(LINE);
+        System.out.println(SPACE + " Nice! I've marked this task as done:");
+        System.out.println(SPACE + "   " + task);
+        System.out.println(LINE);
+    }
+
+    /**
      * Unmarks the specified task as not done, based on the user input.
      *
      * @param input Full user command (e.g., "unmark 2").
      * @param tasks Current list of tasks.
      */
-    private static void executeUnmark(String input, ArrayList<Task> tasks) {
-        int taskNumber = Integer.parseInt(input.substring(UNMARK_INDEX));
+    private static void executeUnmark(String input, ArrayList<Task> tasks) throws LukeException {
+        int taskNumber = parseTaskIndex(input, tasks, "unmark");
         Task task = tasks.get(taskNumber - 1);
         task.unmarkDone();
 
 
         System.out.println(LINE);
         System.out.println(SPACE + " OK! I've marked this task as not done yet:");
-        System.out.println(SPACE + "   " + task);
-        System.out.println(LINE);
-    }
-
-    /**
-     * Marks the specified task as done, based on the user input.
-     *
-     * @param input Full user command (e.g., "mark 2").
-     * @param tasks Current list of tasks.
-     */
-    private static void executeMark(String input, ArrayList<Task> tasks) {
-        int taskNumber = Integer.parseInt(input.substring(MARK_INDEX));
-        Task task = tasks.get(taskNumber - 1);
-        task.markDone();
-
-        System.out.println(LINE);
-        System.out.println(SPACE + " Nice! I've marked this task as done:");
         System.out.println(SPACE + "   " + task);
         System.out.println(LINE);
     }
@@ -235,5 +235,29 @@ public class Luke {
 
         return new Deadline(description, by);
     }
+
+    private static int parseTaskIndex(String input, ArrayList<Task> tasks, String commandWord)
+            throws LukeException {
+
+        String[] tokens = input.trim().split("\\s+", 2);
+
+        if (tokens.length < 2 || tokens[1].trim().isEmpty()) {
+            throw new LukeException("OOPS!!! Please provide a task number. Example: " + commandWord + " 1");
+        }
+
+        int oneBasedIndex;
+        try {
+            oneBasedIndex = Integer.parseInt(tokens[1].trim());
+        } catch (NumberFormatException e) {
+            throw new LukeException("OOPS!!! Task number must be an integer. Example: " + commandWord + " 1");
+        }
+
+        if (oneBasedIndex < 1 || oneBasedIndex > tasks.size()) {
+            throw new LukeException("OOPS!!! Task number must be between 1 and " + tasks.size() + ".");
+        }
+
+        return oneBasedIndex - 1; 
+    }
+
 
 }
