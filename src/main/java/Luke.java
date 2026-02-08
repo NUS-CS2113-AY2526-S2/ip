@@ -178,10 +178,16 @@ public class Luke {
         }
 
         String[] parts = rest.split(" /from | /to ");
+        if (parts.length < 3) {
+            throw new LukeException("OOPS!!! Please use format: event <desc> /from <time> /to <time>.");
+        }
 
         String description = parts[0].trim();
         String from = parts[1].trim();
         String to = parts[2].trim();
+        if (description.isEmpty() || from.isEmpty() || to.isEmpty()) {
+            throw new LukeException("OOPS!!! Event description and time cannot be empty.");
+        }
 
         return new Event(description, from, to);
     }
@@ -198,6 +204,7 @@ public class Luke {
         if (description.isEmpty()) {
             throw new LukeException("OOPS!!! The description of todo cannot be empty.");
         }
+
         return new Todo(description);
     }
 
@@ -211,12 +218,20 @@ public class Luke {
     private static Task parseDeadline(String input) throws LukeException {
         String rest = input.substring("deadline".length()).trim();
         if (rest.isEmpty()) {
-            throw new LukeException("OOPS!!! The description of deadline cannot be empty.");
+            throw new LukeException("OOPS!!! The description of a deadline cannot be empty.");
         }
+
         String[] parts = rest.split(" /by ", 2);
+        if (parts.length < 2) {
+            throw new LukeException("OOPS!!! Please use the format: deadline <description> /by <time>.");
+        }
 
         String description = parts[0].trim();
         String by = parts[1].trim();
+        if (description.isEmpty() || by.isEmpty()) {
+            throw new LukeException("OOPS!!! Deadline description and time cannot be empty.");
+        }
+
 
         return new Deadline(description, by);
     }
