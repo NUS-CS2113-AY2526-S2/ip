@@ -1,0 +1,95 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Storage {
+    private final Path filePath;
+
+    public Storage(Path filePath) {
+        this.filePath = filePath;
+    }
+
+    public ArrayList<Task> load() {
+        ArrayList<Task> tasks = new ArrayList<>();
+
+        if (!Files.exists(filePath)) {
+            return tasks;
+        }
+
+        try {
+            List<String> lines = Files.readAllLines(filePath);
+            for (String line : lines) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] parts = line.split(" \\| ");
+
+                String type = parts[0].trim();
+                boolean done = parts[1].trim().equals("1");
+
+                Task task = null;
+
+                switch (type) {
+                case "T":
+                    if (parts.length == 3) {
+                        task = new Todo(parts[2]);
+                    }
+                    break;
+                case "D":
+                    if (parts.length == 4) {
+                        task = new Deadline(parts[2], parts[3]);
+                    }
+                    break;
+                case "E":
+                    if (parts.length == 5) {
+                        task = new Event(parts[2], parts[3], parts[4]);
+                    }
+                    break;
+                default:
+                    break;
+                }
+
+                if (task == null) {
+                    continue;
+                }
+
+                if (done) {
+                    task.markDone();
+                }
+
+                tasks.add(task);
+            }
+        } catch (IOException e) {
+            return new ArrayList<>();
+        }
+
+        return tasks;
+    }
+
+    public String encode(Task t) {
+        String done = t.isDone() ? "1" : "0";
+
+        if (t instanceof Todo) {
+            return "T | " + done + " | " + t.getDescription();
+        } else if (t instanceof Deadline d) {
+            return "D | " + done + " | " + d.getDescription() + " | " + d.getBy();
+        } else { // Event
+            Event e = (Event) t;
+            return "E | " + done + " | " + e.getDescription() + " | " + e.getFrom() + " | " + e.getTo();
+        }
+    }
+
+    public void save(ArrayList<Task> tasks) throws IOException {
+        Files.createDirectories(filePath.getParent());
+
+        ArrayList<String> lines = new ArrayList<>();
+        for (Task t : tasks) {
+            lines.add(encode(t));
+        }
+
+        Files.write(filePath, lines);
+    }
+}

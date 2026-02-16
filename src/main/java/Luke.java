@@ -1,3 +1,5 @@
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -10,9 +12,12 @@ public class Luke {
     private static final String SPACE =
             "    ";
 
+    private static Storage storage;
+
     public static void main(String[] args) {
+        storage = new Storage(Paths.get("data", "luke.txt"));
         Scanner in = new Scanner(System.in);
-        ArrayList<Task> tasks = new ArrayList<>();
+        ArrayList<Task> tasks = storage.load();
 
         executeIntro();
 
@@ -35,28 +40,25 @@ public class Luke {
                     executeUnmark(input, tasks);
                     continue;
                 case "todo": {
-
                     Task t = parseTodo(input);
-                    tasks.add(t);
+                    addAndSaveTask(tasks, t, storage);
                     executeAddedResponse(t, tasks.size());
                     continue;
                 }
                 case "deadline": {
-
                     Task t = parseDeadline(input);
-                    tasks.add(t);
+                    addAndSaveTask(tasks, t, storage);
                     executeAddedResponse(t, tasks.size());
                     continue;
                 }
                 case "event": {
-
                     Task t = parseEvent(input);
-                    tasks.add(t);
+                    addAndSaveTask(tasks, t, storage);
                     executeAddedResponse(t, tasks.size());
                     continue;
                 }
-                case "delete":{
-                    executeDelete(input,tasks);
+                case "delete": {
+                    executeDelete(input, tasks);
                     break;
                 }
                 default:
@@ -104,6 +106,7 @@ public class Luke {
         int taskNumber = parseTaskIndex(input, tasks, "mark");
         Task task = tasks.get(taskNumber);
         task.markDone();
+        executeStorage(tasks, storage);
 
         System.out.println(LINE);
         System.out.println(SPACE + " Nice! I've marked this task as done:");
@@ -121,6 +124,7 @@ public class Luke {
         int taskNumber = parseTaskIndex(input, tasks, "unmark");
         Task task = tasks.get(taskNumber);
         task.unmarkDone();
+        executeStorage(tasks, storage);
 
 
         System.out.println(LINE);
@@ -243,10 +247,6 @@ public class Luke {
     private static int parseTaskIndex(String input, ArrayList<Task> tasks, String commandWord)
             throws LukeException {
 
-        if (tasks.isEmpty()){
-            throw new LukeException("OOPS!!! Your task list is empty");
-        }
-
         String[] tokens = input.trim().split("\\s+", 2);
 
         if (tokens.length < 2 || tokens[1].trim().isEmpty()) {
@@ -269,7 +269,7 @@ public class Luke {
 
     private static void executeDelete(String input, ArrayList<Task> tasks)
             throws LukeException {
-        int index = parseTaskIndex(input,tasks,"delete");
+        int index = parseTaskIndex(input, tasks, "delete");
 
         Task removedTask = tasks.remove(index);
 
@@ -280,5 +280,19 @@ public class Luke {
         System.out.println(LINE);
 
     }
+
+    private static void addAndSaveTask(ArrayList<Task> tasks, Task t, Storage storage) {
+        tasks.add(t);
+        executeStorage(tasks, storage);
+    }
+
+    private static void executeStorage(ArrayList<Task> tasks, Storage storage) {
+        try {
+            storage.save(tasks);
+        } catch (IOException e) {
+            receiveError("OOPS!!! I couldn't save your tasks to disk.");
+        }
+    }
+
 
 }

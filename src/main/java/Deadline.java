@@ -5,12 +5,17 @@ public class Deadline extends Task {
      * Creates a deadline task with a description and a due time.
      *
      * @param description Task description.
-     * @param by Due time information (as provided by the user).
+     * @param by          Due time information (as provided by the user).
      */
     public Deadline(String description, String by) {
         super(description);
         this.by = by;
     }
+
+    public String getBy() {
+        return by;
+    }
+
 
     /**
      * Returns the UI string for a deadline task, including its due time.
