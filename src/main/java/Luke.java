@@ -277,6 +277,7 @@ public class Luke {
         int index = parseTaskIndex(input, tasks, "delete");
 
         Task removedTask = tasks.remove(index);
+        executeStorage(tasks, storage);
 
         System.out.println(LINE);
         System.out.println(SPACE + " Noted. I've removed this task:");
