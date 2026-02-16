@@ -247,6 +247,11 @@ public class Luke {
     private static int parseTaskIndex(String input, ArrayList<Task> tasks, String commandWord)
             throws LukeException {
 
+        if (tasks.isEmpty()){
+            throw new LukeException("OOPS!!! Your task list is empty");
+        }
+
+
         String[] tokens = input.trim().split("\\s+", 2);
 
         if (tokens.length < 2 || tokens[1].trim().isEmpty()) {
