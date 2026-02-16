@@ -55,6 +55,10 @@ public class Luke {
                     executeAddedResponse(t, tasks.size());
                     continue;
                 }
+                case "delete":{
+                    executeDelete(input,tasks);
+                    break;
+                }
                 default:
                     throw new LukeException(
                             "OOPS!!! I'm sorry, but I don't know what that means :-("
