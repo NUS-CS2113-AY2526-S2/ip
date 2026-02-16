@@ -11,10 +11,13 @@ public class Luke {
             "    ________________________________________________________";
     private static final String SPACE =
             "    ";
+    private static Storage storage;
 
     public static void main(String[] args) {
+
+        storage = new Storage(Paths.get("data","luke.txt"));
         Scanner in = new Scanner(System.in);
-        ArrayList<Task> tasks = new ArrayList<>();
+        ArrayList<Task> tasks = storage.load();
 
         executeIntro();
 
@@ -256,8 +259,7 @@ public class Luke {
         return new Deadline(description, by);
     }
 
-<<<<<<< HEAD
-=======
+
     private static int parseTaskIndex(String input, ArrayList<Task> tasks, String commandWord)
             throws LukeException {
 
@@ -281,6 +283,6 @@ public class Luke {
         return oneBasedIndex - 1; 
     }
 
->>>>>>> branch-Level-5
+
 
 }
