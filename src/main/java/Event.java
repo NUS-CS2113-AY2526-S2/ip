@@ -19,6 +19,10 @@ public class Event extends Task {
         return from;
     }
 
+    public String getTo() {
+        return to;
+    }
+
     /**
      * Returns the UI string for an event task, including its time range.
      *
