@@ -37,23 +37,20 @@ public class Luke {
                     executeUnmark(input, tasks);
                     continue;
                 case "todo": {
-
                     Task t = parseTodo(input);
-                    tasks.add(t);
+                    addAndSaveTask(tasks, t, storage);
                     executeAddedResponse(t, tasks.size());
                     continue;
                 }
                 case "deadline": {
-
                     Task t = parseDeadline(input);
-                    tasks.add(t);
+                    addAndSaveTask(tasks, t, storage);
                     executeAddedResponse(t, tasks.size());
                     continue;
                 }
                 case "event": {
-
                     Task t = parseEvent(input);
-                    tasks.add(t);
+                    addAndSaveTask(tasks, t, storage);
                     executeAddedResponse(t, tasks.size());
                     continue;
                 }
