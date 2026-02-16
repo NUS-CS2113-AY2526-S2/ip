@@ -12,6 +12,11 @@ public class Deadline extends Task {
         this.by = by;
     }
 
+    public String getBy(){
+        return by;
+    }
+
+
     /**
      * Returns the UI string for a deadline task, including its due time.
      *
