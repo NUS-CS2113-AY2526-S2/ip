@@ -6,6 +6,14 @@ public class Task {
         this.description = description;
     }
 
+    public String getDescription(){
+        return description;
+    }
+
+    public boolean isDone(){
+        return isDone;
+    }
+
     /**
      * Marks this task as completed.
      */
@@ -19,6 +27,12 @@ public class Task {
     public void unmarkDone() {
         isDone = false;
     }
+
+    public boolean contains(String keyword) {
+        return description.contains(keyword);
+    }
+
+
 
     /**
      * Returns the string representation used in the UI, including the done status.
