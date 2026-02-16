@@ -69,6 +69,15 @@ public class Luke {
 
     }
 
+    private static void addAndSaveTask(ArrayList<Task> tasks, Task t, Storage storage) {
+        tasks.add(t);
+        try {
+            storage.save(tasks);
+        } catch (IOException e) {
+            receiveError("OOPS!!! I couldn\'t save your tasks to disk.");
+        }
+    }
+
     /**
      * Format Error Message
      */
