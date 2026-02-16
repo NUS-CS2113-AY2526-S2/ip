@@ -106,8 +106,14 @@ public class Luke {
      */
     private static void executeMark(String input, ArrayList<Task> tasks) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "mark");
-        Task task = tasks.get(taskNumber - 1);
+        Task task = tasks.get(taskNumber);
         task.markDone();
+
+        try {
+            storage.save(tasks);
+        } catch (IOException e) {
+            receiveError("OOPS!!! I couldn't save your tasks to disk.");
+        }
 
         System.out.println(LINE);
         System.out.println(SPACE + " Nice! I've marked this task as done:");
@@ -123,8 +129,14 @@ public class Luke {
      */
     private static void executeUnmark(String input, ArrayList<Task> tasks) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "unmark");
-        Task task = tasks.get(taskNumber - 1);
+        Task task = tasks.get(taskNumber);
         task.unmarkDone();
+
+        try {
+            storage.save(tasks);
+        } catch (IOException e) {
+            receiveError("OOPS!!! I couldn't save your tasks to disk.");
+        }
 
 
         System.out.println(LINE);
