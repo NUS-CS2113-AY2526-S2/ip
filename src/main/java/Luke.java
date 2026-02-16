@@ -102,7 +102,7 @@ public class Luke {
      */
     private static void executeMark(String input, ArrayList<Task> tasks) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "mark");
-        Task task = tasks.get(taskNumber - 1);
+        Task task = tasks.get(taskNumber);
         task.markDone();
 
         System.out.println(LINE);
@@ -119,7 +119,7 @@ public class Luke {
      */
     private static void executeUnmark(String input, ArrayList<Task> tasks) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "unmark");
-        Task task = tasks.get(taskNumber - 1);
+        Task task = tasks.get(taskNumber);
         task.unmarkDone();
 
 
@@ -240,10 +240,12 @@ public class Luke {
         return new Deadline(description, by);
     }
 
-<<<<<<< HEAD
-=======
     private static int parseTaskIndex(String input, ArrayList<Task> tasks, String commandWord)
             throws LukeException {
+
+        if (tasks.isEmpty()){
+            throw new LukeException("OOPS!!! Your task list is empty");
+        }
 
         String[] tokens = input.trim().split("\\s+", 2);
 
@@ -262,10 +264,9 @@ public class Luke {
             throw new LukeException("OOPS!!! Task number must be between 1 and " + tasks.size() + ".");
         }
 
-        return oneBasedIndex - 1; 
+        return oneBasedIndex - 1;
     }
 
->>>>>>> branch-Level-5
     private static void executeDelete(String input, ArrayList<Task> tasks)
             throws LukeException {
         int index = parseTaskIndex(input,tasks,"delete");
