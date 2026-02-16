@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.nio.file.Paths;
+import java.io.IOException;
 
 public class Luke {
     public static final int UNMARK_INDEX = 7;
