@@ -266,5 +266,18 @@ public class Luke {
     }
 
 >>>>>>> branch-Level-5
+    private static void executeDelete(String input, ArrayList<Task> tasks)
+            throws LukeException {
+        int index = parseTaskIndex(input,tasks,"delete");
+
+        Task removedTask = tasks.remove(index);
+
+        System.out.println(LINE);
+        System.out.println(SPACE + " Noted. I've removed this task:");
+        System.out.println(SPACE + "   " + removedTask);
+        System.out.println(SPACE + " Now you have " + tasks.size() + " tasks in the list.");
+        System.out.println(LINE);
+
+    }
 
 }
