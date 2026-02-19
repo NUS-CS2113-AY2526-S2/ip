@@ -140,6 +140,7 @@ public class Luke {
      * Prints the greeting shown at the start of the program.
      */
     private static void executeIntro() {
+        AsciiName.printBigName("Luke");
         System.out.println(LINE);
         System.out.println(SPACE + "Hello! I'm Luke");
         System.out.println(SPACE + "What can I do for you?");
