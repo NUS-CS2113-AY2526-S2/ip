@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -15,7 +16,9 @@ public class Luke {
     private static Storage storage;
 
     public static void main(String[] args) {
-        storage = new Storage(Paths.get("data", "luke.txt"));
+        Path savePath = Paths.get("data", "luke_list.txt");
+        storage = new Storage(savePath);
+
         Scanner in = new Scanner(System.in);
         ArrayList<Task> tasks = storage.load();
 
@@ -247,7 +250,7 @@ public class Luke {
     private static int parseTaskIndex(String input, ArrayList<Task> tasks, String commandWord)
             throws LukeException {
 
-        if (tasks.isEmpty()){
+        if (tasks.isEmpty()) {
             throw new LukeException("OOPS!!! Your task list is empty");
         }
 
