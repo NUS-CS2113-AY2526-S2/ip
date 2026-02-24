@@ -1,25 +1,24 @@
 package seedu.luke.parser;
 
+import java.time.LocalDateTime;
+
+import seedu.luke.command.Command;
+import seedu.luke.command.ExitCommand;
+import seedu.luke.command.FindCommand;
+import seedu.luke.command.InvalidCommand;
+import seedu.luke.command.ListCommand;
+import seedu.luke.command.add.DeadlineCommand;
+import seedu.luke.command.add.EventCommand;
+import seedu.luke.command.add.TodoCommand;
+import seedu.luke.command.modify.DeleteCommand;
+import seedu.luke.command.modify.MarkCommand;
+import seedu.luke.command.modify.UnmarkCommand;
+import seedu.luke.exception.LukeException;
 import seedu.luke.task.Deadline;
 import seedu.luke.task.Event;
 import seedu.luke.task.Task;
 import seedu.luke.task.TaskList;
 import seedu.luke.task.Todo;
-import seedu.luke.exception.LukeException;
-
-import seedu.luke.command.ExitCommand;
-import seedu.luke.command.Command;
-import seedu.luke.command.add.DeadlineCommand;
-import seedu.luke.command.modify.DeleteCommand;
-import seedu.luke.command.add.EventCommand;
-import seedu.luke.command.InvalidCommand;
-import seedu.luke.command.ListCommand;
-import seedu.luke.command.modify.MarkCommand;
-import seedu.luke.command.add.TodoCommand;
-import seedu.luke.command.modify.UnmarkCommand;
-import seedu.luke.parser.DateTimeUtil;
-
-import java.time.LocalDateTime;
 
 public class Parser {
 
@@ -32,6 +31,7 @@ public class Parser {
     public static final String TODO = "todo";
     public static final String DEADLINE = "deadline";
     public static final String EVENT = "event";
+    public static final String FIND = "find";
 
     public static String getCommandWord(String input) {
         return input.trim().split("\\s+")[0];
@@ -61,6 +61,8 @@ public class Parser {
             return new DeadlineCommand(input);
         case EVENT:
             return new EventCommand(input);
+        case FIND:
+            return new FindCommand(input);
         default:
             return new InvalidCommand("OOPS!!! I'm sorry, but I don't know what that means :-(");
         }
