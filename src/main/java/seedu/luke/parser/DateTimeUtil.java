@@ -1,10 +1,10 @@
 package seedu.luke.parser;
 
-import seedu.luke.exception.LukeException;
-
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+
+import seedu.luke.exception.LukeException;
 
 public class DateTimeUtil {
     private static final DateTimeFormatter INPUT = DateTimeFormatter.ofPattern("yyyy-MM-dd HHmm");

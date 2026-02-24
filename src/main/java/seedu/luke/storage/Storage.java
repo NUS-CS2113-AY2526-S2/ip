@@ -3,9 +3,12 @@ package seedu.luke.storage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import seedu.luke.exception.LukeException;
+import seedu.luke.parser.DateTimeUtil;
 import seedu.luke.task.Deadline;
 import seedu.luke.task.Event;
 import seedu.luke.task.Task;
@@ -48,7 +51,16 @@ public class Storage {
                     break;
                 case "D":
                     if (parts.length == 4) {
-                        task = new Deadline(parts[2], parts[3]);
+                        String desc = parts[2].trim();
+                        String byString = parts[3].trim(); // e.g. "2019-10-15 1800"
+
+                        try {
+                            LocalDateTime by = DateTimeUtil.parseDeadlineDateTime(byString);
+                            task = new Deadline(desc, by);
+                        } catch (LukeException e) {
+                            // skip this line (bad datetime format)
+                            task = null;
+                        }
                     }
                     break;
                 case "E":
@@ -83,8 +95,8 @@ public class Storage {
         if (t instanceof Todo) {
             return "T | " + done + " | " + t.getDescription();
         } else if (t instanceof Deadline d) {
-            return "D | " + done + " | " + d.getDescription() + " | " + d.getBy();
-        } else { // Event
+            return "D | " + done + " | " + d.getDescription() + " | " + d.getByForStorage();
+        } else {
             Event e = (Event) t;
             return "E | " + done + " | " + e.getDescription() + " | " + e.getFrom() + " | " + e.getTo();
         }
