@@ -1,11 +1,16 @@
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 
 public class Luke {
-    public static final int UNMARK_INDEX = 7;
-    public static final int MARK_INDEX = 5;
+    public static final String BYE = "bye";
+    public static final String LIST = "list";
+    public static final String MARK = "mark";
+    public static final String UNMARK = "unmark";
+    public static final String TODO = "todo";
+    public static final String DEADLINE = "deadline";
+    public static final String EVENT = "event";
+    public static final String DELETE = "delete";
 
     private static Storage storage;
 
@@ -25,37 +30,37 @@ public class Luke {
 
             try {
                 switch (command) {
-                case "bye":
+                case BYE:
                     ui.showBye();
                     return;
-                case "list":
+                case LIST:
                     ui.showList(tasks);
                     continue;
-                case "mark":
+                case MARK:
                     executeMark(input, tasks, ui);
                     continue;
-                case "unmark":
+                case UNMARK:
                     executeUnmark(input, tasks, ui);
                     continue;
-                case "todo": {
+                case TODO: {
                     Task t = parseTodo(input);
                     addAndSaveTask(tasks, t, storage, ui);
                     ui.showAdded(t, tasks.size());
                     continue;
                 }
-                case "deadline": {
+                case DEADLINE: {
                     Task t = parseDeadline(input);
                     addAndSaveTask(tasks, t, storage, ui);
                     ui.showAdded(t, tasks.size());
                     continue;
                 }
-                case "event": {
+                case EVENT: {
                     Task t = parseEvent(input);
                     addAndSaveTask(tasks, t, storage, ui);
                     ui.showAdded(t, tasks.size());
                     continue;
                 }
-                case "delete": {
+                case DELETE: {
                     executeDelete(input, tasks, ui);
                     break;
                 }
