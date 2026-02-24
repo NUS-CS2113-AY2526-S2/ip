@@ -7,11 +7,6 @@ public class Luke {
     public static final int UNMARK_INDEX = 7;
     public static final int MARK_INDEX = 5;
 
-    private static final String LINE =
-            "    ________________________________________________________";
-    private static final String SPACE =
-            "    ";
-
     private static Storage storage;
 
     public static void main(String[] args) {
@@ -37,31 +32,31 @@ public class Luke {
                     ui.showList(tasks);
                     continue;
                 case "mark":
-                    executeMark(input, tasks,ui);
+                    executeMark(input, tasks, ui);
                     continue;
                 case "unmark":
-                    executeUnmark(input,tasks,ui);
+                    executeUnmark(input, tasks, ui);
                     continue;
                 case "todo": {
                     Task t = parseTodo(input);
-                    addAndSaveTask(tasks, t, storage);
-                    executeAddedResponse(t, tasks.size());
+                    addAndSaveTask(tasks, t, storage, ui);
+                    ui.showAdded(t, tasks.size());
                     continue;
                 }
                 case "deadline": {
                     Task t = parseDeadline(input);
-                    addAndSaveTask(tasks, t, storage);
-                    executeAddedResponse(t, tasks.size());
+                    addAndSaveTask(tasks, t, storage, ui);
+                    ui.showAdded(t, tasks.size());
                     continue;
                 }
                 case "event": {
                     Task t = parseEvent(input);
-                    addAndSaveTask(tasks, t, storage);
-                    executeAddedResponse(t, tasks.size());
+                    addAndSaveTask(tasks, t, storage, ui);
+                    ui.showAdded(t, tasks.size());
                     continue;
                 }
                 case "delete": {
-                    executeDelete(input, tasks);
+                    executeDelete(input, tasks, ui);
                     break;
                 }
                 default:
@@ -70,33 +65,10 @@ public class Luke {
                     );
                 }
             } catch (LukeException e) {
-                receiveError(e.getMessage());
+                ui.showError(e.getMessage());
             }
         }
 
-    }
-
-    /**
-     * Format Error Message
-     */
-    private static void receiveError(String e) {
-        System.out.println(LINE);
-        System.out.println(SPACE + "  " + e);
-        System.out.println(LINE);
-    }
-
-    /**
-     * Prints the confirmation message after a task is added.
-     *
-     * @param task The task that was added.
-     * @param size The total number of tasks after adding.
-     */
-    private static void executeAddedResponse(Task task, int size) {
-        System.out.println(LINE);
-        System.out.println(SPACE + " Got it. I've added this task: ");
-        System.out.println(SPACE + "   " + task);
-        System.out.println(SPACE + " Now you have " + size + " tasks in the list");
-        System.out.println(LINE);
     }
 
     /**
@@ -109,7 +81,7 @@ public class Luke {
         int taskNumber = parseTaskIndex(input, tasks, "mark");
         Task task = tasks.get(taskNumber);
         task.markDone();
-        executeStorage(tasks, storage);
+        executeStorage(tasks, storage, ui);
 
         ui.showMarked(task);
     }
@@ -124,7 +96,7 @@ public class Luke {
         int taskNumber = parseTaskIndex(input, tasks, "unmark");
         Task task = tasks.get(taskNumber);
         task.unmarkDone();
-        executeStorage(tasks, storage);
+        executeStorage(tasks, storage, ui);
 
         ui.showUnmarked(task);
     }
@@ -229,31 +201,27 @@ public class Luke {
         return oneBasedIndex - 1;
     }
 
-    private static void executeDelete(String input, ArrayList<Task> tasks)
+    private static void executeDelete(String input, ArrayList<Task> tasks, Ui ui)
             throws LukeException {
         int index = parseTaskIndex(input, tasks, "delete");
 
         Task removedTask = tasks.remove(index);
-        executeStorage(tasks, storage);
+        executeStorage(tasks, storage, ui);
 
-        System.out.println(LINE);
-        System.out.println(SPACE + " Noted. I've removed this task:");
-        System.out.println(SPACE + "   " + removedTask);
-        System.out.println(SPACE + " Now you have " + tasks.size() + " tasks in the list.");
-        System.out.println(LINE);
+        ui.showDeleted(removedTask, tasks.size());
 
     }
 
-    private static void addAndSaveTask(ArrayList<Task> tasks, Task t, Storage storage) {
+    private static void addAndSaveTask(ArrayList<Task> tasks, Task t, Storage storage, Ui ui) {
         tasks.add(t);
-        executeStorage(tasks, storage);
+        executeStorage(tasks, storage, ui);
     }
 
-    private static void executeStorage(ArrayList<Task> tasks, Storage storage) {
+    private static void executeStorage(ArrayList<Task> tasks, Storage storage, Ui ui) {
         try {
             storage.save(tasks);
         } catch (IOException e) {
-            receiveError("OOPS!!! I couldn't save your tasks to disk.");
+            ui.showError("OOPS!!! I couldn't save your tasks to disk.");
         }
     }
 
