@@ -16,7 +16,7 @@ public class DateTimeUtil {
         } catch (DateTimeParseException e) {
             throw new LukeException(
                     "OOPS!!! Invalid date/time.\n"
-                            + "Use: yyyy-MM-dd HHmm (e.g., 2019-10-15 1800)"
+                            + "       Use: yyyy-MM-dd HHmm (e.g., 2019-10-15 1800)"
             );
         }
     }
