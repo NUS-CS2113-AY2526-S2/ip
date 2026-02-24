@@ -2,7 +2,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Luke {
     public static final int UNMARK_INDEX = 7;
@@ -19,28 +18,29 @@ public class Luke {
         Path savePath = Paths.get("data", "luke_list.txt");
         storage = new Storage(savePath);
 
-        Scanner in = new Scanner(System.in);
         ArrayList<Task> tasks = storage.load();
 
-        executeIntro();
+        Ui ui = new Ui();
+
+        ui.showWelcome();
 
         while (true) {
-            String input = in.nextLine().trim();
+            String input = ui.readCommand();
             String command = input.split(" ")[0];
 
             try {
                 switch (command) {
                 case "bye":
-                    executeBye();
+                    ui.showBye();
                     return;
                 case "list":
-                    executeList(tasks);
+                    ui.showList(tasks);
                     continue;
                 case "mark":
-                    executeMark(input, tasks);
+                    executeMark(input, tasks,ui);
                     continue;
                 case "unmark":
-                    executeUnmark(input, tasks);
+                    executeUnmark(input,tasks,ui);
                     continue;
                 case "todo": {
                     Task t = parseTodo(input);
