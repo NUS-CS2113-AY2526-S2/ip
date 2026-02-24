@@ -7,11 +7,51 @@ import seedu.luke.task.TaskList;
 import seedu.luke.task.Todo;
 import seedu.luke.exception.LukeException;
 
+import seedu.luke.command.ExitCommand;
+import seedu.luke.command.Command;
+import seedu.luke.command.DeadlineCommand;
+import seedu.luke.command.DeleteCommand;
+import seedu.luke.command.EventCommand;
+import seedu.luke.command.InvalidCommand;
+import seedu.luke.command.ListCommand;
+import seedu.luke.command.MarkCommand;
+import seedu.luke.command.TodoCommand;
+import seedu.luke.command.UnmarkCommand;
+
 public class Parser {
 
 
     public static String getCommandWord(String input) {
         return input.trim().split("\\s+")[0];
+    }
+
+    public static Command parse(String input) throws LukeException {
+        if (input == null || input.trim().isEmpty()) {
+            throw new LukeException("OOPS!!! Please enter a command.");
+        }
+
+        String commandWord = getCommandWord(input);
+
+        switch (commandWord) {
+        case "bye":
+            return new ExitCommand();
+        case "list":
+            return new ListCommand();
+        case "mark":
+            return new MarkCommand(input);
+        case "unmark":
+            return new UnmarkCommand(input);
+        case "delete":
+            return new DeleteCommand(input);
+        case "todo":
+            return new TodoCommand(input);
+        case "deadline":
+            return new DeadlineCommand(input);
+        case "event":
+            return new EventCommand(input);
+        default:
+            return new InvalidCommand("OOPS!!! I'm sorry, but I don't know what that means :-(");
+        }
     }
 
     /**
