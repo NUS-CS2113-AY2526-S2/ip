@@ -58,7 +58,6 @@ public class Storage {
                             LocalDateTime by = DateTimeUtil.parseDeadlineDateTime(byString);
                             task = new Deadline(desc, by);
                         } catch (LukeException e) {
-                            // skip this line (bad datetime format)
                             task = null;
                         }
                     }
