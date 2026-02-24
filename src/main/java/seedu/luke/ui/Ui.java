@@ -88,11 +88,12 @@ public class Ui {
 
     public void showFindResults(ArrayList<Task> matches) {
         System.out.println(LINE);
-        System.out.println(SPACE + " Here are the matching tasks in your list:");
+
 
         if (matches.isEmpty()) {
-            System.out.println(SPACE + " (none)");
+            System.out.println(SPACE + " OOPS!!! Nothing is matched here");
         } else {
+            System.out.println(SPACE + " Here are the matching tasks in your list:");
             for (int i = 0; i < matches.size(); i++) {
                 System.out.println(SPACE + " " + (i + 1) + "." + matches.get(i));
             }
