@@ -1,5 +1,6 @@
 package seedu.luke.ui;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import seedu.luke.task.Task;
@@ -82,6 +83,21 @@ public class Ui {
         System.out.println(SPACE + " Noted. I've removed this task:");
         System.out.println(SPACE + "   " + removedTask);
         System.out.println(SPACE + " Now you have " + size + " tasks in the list.");
+        System.out.println(LINE);
+    }
+
+    public void showFindResults(ArrayList<Task> matches) {
+        System.out.println(LINE);
+        System.out.println(SPACE + " Here are the matching tasks in your list:");
+
+        if (matches.isEmpty()) {
+            System.out.println(SPACE + " (none)");
+        } else {
+            for (int i = 0; i < matches.size(); i++) {
+                System.out.println(SPACE + " " + (i + 1) + "." + matches.get(i));
+            }
+        }
+
         System.out.println(LINE);
     }
 }
