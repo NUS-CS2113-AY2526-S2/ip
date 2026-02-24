@@ -1,5 +1,6 @@
-package seedu.luke.command;
+package seedu.luke.command.add;
 
+import seedu.luke.command.Command;
 import seedu.luke.exception.LukeException;
 import seedu.luke.parser.Parser;
 import seedu.luke.storage.Storage;
@@ -7,11 +8,11 @@ import seedu.luke.task.Task;
 import seedu.luke.task.TaskList;
 import seedu.luke.ui.Ui;
 
-public class DeadlineCommand extends Command {
+public class EventCommand extends Command {
     private final Task task;
 
-    public DeadlineCommand(String input) throws LukeException {
-        this.task = Parser.parseDeadline(input);
+    public EventCommand(String input) throws LukeException {
+        this.task = Parser.parseEvent(input);
     }
 
     @Override

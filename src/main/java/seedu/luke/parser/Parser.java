@@ -9,14 +9,14 @@ import seedu.luke.exception.LukeException;
 
 import seedu.luke.command.ExitCommand;
 import seedu.luke.command.Command;
-import seedu.luke.command.DeadlineCommand;
-import seedu.luke.command.DeleteCommand;
-import seedu.luke.command.EventCommand;
+import seedu.luke.command.add.DeadlineCommand;
+import seedu.luke.command.modify.DeleteCommand;
+import seedu.luke.command.add.EventCommand;
 import seedu.luke.command.InvalidCommand;
 import seedu.luke.command.ListCommand;
-import seedu.luke.command.MarkCommand;
-import seedu.luke.command.TodoCommand;
-import seedu.luke.command.UnmarkCommand;
+import seedu.luke.command.modify.MarkCommand;
+import seedu.luke.command.add.TodoCommand;
+import seedu.luke.command.modify.UnmarkCommand;
 
 public class Parser {
 

@@ -1,5 +1,6 @@
-package seedu.luke.command;
+package seedu.luke.command.add;
 
+import seedu.luke.command.Command;
 import seedu.luke.exception.LukeException;
 import seedu.luke.parser.Parser;
 import seedu.luke.storage.Storage;
