@@ -120,57 +120,13 @@ public class Luke {
      * @param input Full user command (e.g., "unmark 2").
      * @param tasks Current list of tasks.
      */
-    private static void executeUnmark(String input, ArrayList<Task> tasks) throws LukeException {
+    private static void executeUnmark(String input, ArrayList<Task> tasks, Ui ui) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "unmark");
         Task task = tasks.get(taskNumber);
         task.unmarkDone();
         executeStorage(tasks, storage);
 
-
-        System.out.println(LINE);
-        System.out.println(SPACE + " OK! I've marked this task as not done yet:");
-        System.out.println(SPACE + "   " + task);
-        System.out.println(LINE);
-    }
-
-    /**
-     * Prints the greeting shown at the start of the program.
-     */
-    private static void executeIntro() {
-        AsciiName.printBigName("Luke");
-        System.out.println(LINE);
-        System.out.println(SPACE + "Hello! I'm Luke");
-        System.out.println(SPACE + "What can I do for you?");
-        System.out.println(LINE);
-    }
-
-    /**
-     * Prints all tasks currently stored in the list.
-     *
-     * @param tasks Current list of tasks.
-     */
-    private static void executeList(ArrayList<Task> tasks) {
-        System.out.println(LINE);
-        if (tasks.isEmpty()) {
-            System.out.println(SPACE + "Your list is empty");
-        } else {
-            System.out.println(SPACE + " Here are the tasks in your list:");
-            int index = 1;
-            for (Task task : tasks) {
-                System.out.println(SPACE + " " + index + ". " + task);
-                index++;
-            }
-        }
-        System.out.println(LINE);
-    }
-
-    /**
-     * Prints the goodbye message and divider lines.
-     */
-    private static void executeBye() {
-        System.out.println(LINE);
-        System.out.println(SPACE + " Bye. Hope to see you again soon!");
-        System.out.println(LINE);
+        ui.showUnmarked(task);
     }
 
     /**
