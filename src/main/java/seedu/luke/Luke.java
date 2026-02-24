@@ -22,7 +22,7 @@ public class Luke {
 
         Ui ui = new Ui();
         ui.showWelcome();
-        
+
         boolean isExit = false;
 
         while (!isExit) {

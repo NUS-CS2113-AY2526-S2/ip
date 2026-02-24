@@ -21,6 +21,15 @@ import seedu.luke.command.UnmarkCommand;
 public class Parser {
 
 
+    public static final String BYE = "bye";
+    public static final String LIST = "list";
+    public static final String MARK = "mark";
+    public static final String UNMARK = "unmark";
+    public static final String DELETE = "delete";
+    public static final String TODO = "todo";
+    public static final String DEADLINE = "deadline";
+    public static final String EVENT = "event";
+
     public static String getCommandWord(String input) {
         return input.trim().split("\\s+")[0];
     }
@@ -33,21 +42,21 @@ public class Parser {
         String commandWord = getCommandWord(input);
 
         switch (commandWord) {
-        case "bye":
+        case BYE:
             return new ExitCommand();
-        case "list":
+        case LIST:
             return new ListCommand();
-        case "mark":
+        case MARK:
             return new MarkCommand(input);
-        case "unmark":
+        case UNMARK:
             return new UnmarkCommand(input);
-        case "delete":
+        case DELETE:
             return new DeleteCommand(input);
-        case "todo":
+        case TODO:
             return new TodoCommand(input);
-        case "deadline":
+        case DEADLINE:
             return new DeadlineCommand(input);
-        case "event":
+        case EVENT:
             return new EventCommand(input);
         default:
             return new InvalidCommand("OOPS!!! I'm sorry, but I don't know what that means :-(");
