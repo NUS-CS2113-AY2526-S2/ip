@@ -15,13 +15,32 @@ import seedu.luke.task.Task;
 import seedu.luke.task.TaskList;
 import seedu.luke.task.Todo;
 
+/**
+ * Handles loading tasks from and saving tasks to persistent storage.
+ * Tasks are stored in a text file using a structured line format.
+ */
 public class Storage {
+
+    /**
+     * Path of the file used for storing tasks.
+     */
     private final Path filePath;
 
+    /**
+     * Creates a Storage object linked to the specified file path.
+     *
+     * @param filePath Path to the storage file.
+     */
     public Storage(Path filePath) {
         this.filePath = filePath;
     }
 
+    /**
+     * Loads tasks from the storage file.
+     * Invalid or corrupted lines are ignored.
+     *
+     * @return List of tasks loaded from disk.
+     */
     public ArrayList<Task> load() {
         ArrayList<Task> tasks = new ArrayList<>();
 
@@ -52,7 +71,7 @@ public class Storage {
                 case "D":
                     if (parts.length == 4) {
                         String desc = parts[2].trim();
-                        String byString = parts[3].trim(); // e.g. "2019-10-15 1800"
+                        String byString = parts[3].trim();
 
                         try {
                             LocalDateTime by = DateTimeUtil.parseDeadlineDateTime(byString);
@@ -66,7 +85,7 @@ public class Storage {
                     if (parts.length == 5) {
                         String desc = parts[2].trim();
                         String fromString = parts[3].trim();
-                        String toString = parts[4].trim(); 
+                        String toString = parts[4].trim();
 
                         try {
                             LocalDateTime from = DateTimeUtil.parseDeadlineDateTime(fromString);
@@ -103,6 +122,12 @@ public class Storage {
         return tasks;
     }
 
+    /**
+     * Converts a task into its string representation for storage.
+     *
+     * @param t Task to encode.
+     * @return Encoded task string.
+     */
     public String encode(Task t) {
         String done = t.isDone() ? "1" : "0";
 
@@ -117,6 +142,13 @@ public class Storage {
         }
     }
 
+    /**
+     * Saves all tasks to the storage file.
+     * The file and parent directories are created if they do not exist.
+     *
+     * @param tasks Task list to save.
+     * @throws IOException If writing to file fails.
+     */
     public void save(TaskList tasks) throws IOException {
         Files.createDirectories(filePath.getParent());
 

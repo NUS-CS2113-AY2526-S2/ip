@@ -10,10 +10,23 @@ import seedu.luke.storage.Storage;
 import seedu.luke.task.TaskList;
 import seedu.luke.ui.Ui;
 
+/**
+ * Entry point of the Luke Task Manager application
+ * Sets up the required components (storage, task list, UI) and runs the main command loop
+ */
 
 public class Luke {
+    /** Storage component responsible for loading and saving tasks to disk */
     private static Storage storage;
 
+    /**
+     * Launch the Luke application
+     * Initialize storage and task list,
+     * then repeatedly read users input
+     * Parse it into command
+     * Execute commands until exit command is issued
+     * @param args Command line arguments
+     */
     public static void main(String[] args) {
         Path savePath = Paths.get("data", "luke_list.txt");
         storage = new Storage(savePath);

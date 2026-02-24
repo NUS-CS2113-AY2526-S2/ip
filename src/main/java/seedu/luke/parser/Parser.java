@@ -20,9 +20,15 @@ import seedu.luke.task.Task;
 import seedu.luke.task.TaskList;
 import seedu.luke.task.Todo;
 
+/**
+ * Parses user input into executable {@link Command} objects.
+ * Also provides helper methods for parsing task creation commands and task indices.
+ */
 public class Parser {
 
-
+    /**
+     * List of command words
+     */
     public static final String BYE = "bye";
     public static final String LIST = "list";
     public static final String MARK = "mark";
@@ -33,10 +39,23 @@ public class Parser {
     public static final String EVENT = "event";
     public static final String FIND = "find";
 
+    /**
+     * Extracts the command word (first token) from the user input.
+     *
+     * @param input Full user command.
+     * @return Command word.
+     */
     public static String getCommandWord(String input) {
         return input.trim().split("\\s+")[0];
     }
 
+    /**
+     * Parses raw user input into a corresponding {@link Command} object.
+     *
+     * @param input Raw user input.
+     * @return Command object representing the requested action.
+     * @throws LukeException If input is empty or invalid.
+     */
     public static Command parse(String input) throws LukeException {
         if (input == null || input.trim().isEmpty()) {
             throw new LukeException("OOPS!!! Please enter a command.");
@@ -69,11 +88,11 @@ public class Parser {
     }
 
     /**
-     * Parses a "todo" command into a {@link Todo} task.
-     * Expected format: todo <desc>
+     * Parses a todo command input into a {@link Todo} task.
      *
-     * @param input Full user command.
-     * @return A {@link Todo} representing the parsed input.
+     * @param input Full user command (e.g., "todo borrow book").
+     * @return Created todo task.
+     * @throws LukeException If the description is missing.
      */
     public static Task parseTodo(String input) throws LukeException {
         String description = input.substring("todo".length()).trim();
@@ -84,12 +103,14 @@ public class Parser {
         return new Todo(description);
     }
 
+
     /**
-     * Parses a "deadline" command into a {@link Deadline} task.
-     * Expected format: deadline <desc> /by <time>
+     * Parses a deadline command input into a {@link Deadline} task.
+     * Expected format: deadline &lt;description&gt; /by &lt;time&gt;
      *
      * @param input Full user command.
-     * @return A {@link Deadline} representing the parsed input.
+     * @return Created deadline task.
+     * @throws LukeException If the description/time is missing or the date-time format is invalid.
      */
     public static Task parseDeadline(String input) throws LukeException {
         String rest = input.substring("deadline".length()).trim();
@@ -114,11 +135,12 @@ public class Parser {
     }
 
     /**
-     * Parses an "event" command into an {@link Event} task.
-     * Expected format: event <desc> /from <start> /to <end>
+     * Parses an event command input into an {@link Event} task.
+     * Expected format: event &lt;description&gt; /from &lt;time&gt; /to &lt;time&gt;
      *
      * @param input Full user command.
-     * @return An {@link Event} representing the parsed input.
+     * @return Created event task.
+     * @throws LukeException If required fields are missing or the date-time format is invalid.
      */
     public static Task parseEvent(String input) throws LukeException {
         String rest = input.substring("event".length()).trim();
@@ -144,13 +166,22 @@ public class Parser {
         return new Event(description, fromLocalDateTime, toLocalDateTime);
     }
 
+    /**
+     * Extracts a task index from commands such as "mark 2" or "delete 3".
+     * Returns a zero-based index suitable for use with {@link TaskList}.
+     *
+     * @param input       Full user command.
+     * @param tasks       Current task list.
+     * @param commandWord Command keyword used for error messages.
+     * @return Zero-based task index.
+     * @throws LukeException If the list is empty, the index is missing, non-numeric, or out of range.
+     */
     public static int parseTaskIndex(String input, TaskList tasks, String commandWord)
             throws LukeException {
 
         if (tasks.isEmpty()) {
             throw new LukeException("OOPS!!! Your task list is empty");
         }
-
 
         String[] tokens = input.trim().split("\\s+", 2);
 
@@ -166,7 +197,7 @@ public class Parser {
         }
 
         if (oneBasedIndex < 1 || oneBasedIndex > tasks.size()) {
-            throw new LukeException("OOPS!!! Task number must be between 1 and " + tasks.size() + ".");
+            throw new LukeException("OOPS!!! Task number is invalid here. Please check again");
         }
 
         return oneBasedIndex - 1;
