@@ -13,7 +13,7 @@ public class Luke {
         Path savePath = Paths.get("data", "luke_list.txt");
         storage = new Storage(savePath);
 
-        ArrayList<Task> tasks = storage.load();
+        TaskList tasks = new TaskList(storage.load());
 
         Ui ui = new Ui();
 
@@ -77,7 +77,7 @@ public class Luke {
      * @param input Full user command (e.g., "mark 2").
      * @param tasks Current list of tasks.
      */
-    private static void executeMark(String input, ArrayList<Task> tasks, Ui ui) throws LukeException {
+    private static void executeMark(String input, TaskList tasks, Ui ui) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "mark");
         Task task = tasks.get(taskNumber);
         task.markDone();
@@ -92,13 +92,37 @@ public class Luke {
      * @param input Full user command (e.g., "unmark 2").
      * @param tasks Current list of tasks.
      */
-    private static void executeUnmark(String input, ArrayList<Task> tasks, Ui ui) throws LukeException {
+    private static void executeUnmark(String input, TaskList tasks, Ui ui) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "unmark");
         Task task = tasks.get(taskNumber);
         task.unmarkDone();
         executeStorage(tasks, storage, ui);
 
         ui.showUnmarked(task);
+    }
+
+    private static void executeDelete(String input, TaskList tasks, Ui ui)
+            throws LukeException {
+        int index = parseTaskIndex(input, tasks, "delete");
+
+        Task removedTask = tasks.remove(index);
+        executeStorage(tasks, storage, ui);
+
+        ui.showDeleted(removedTask, tasks.size());
+
+    }
+
+    private static void addAndSaveTask(TaskList tasks, Task t, Storage storage, Ui ui) {
+        tasks.add(t);
+        executeStorage(tasks, storage, ui);
+    }
+
+    private static void executeStorage(TaskList tasks, Storage storage, Ui ui) {
+        try {
+            storage.save(tasks);
+        } catch (IOException e) {
+            ui.showError("OOPS!!! I couldn't save your tasks to disk.");
+        }
     }
 
     /**
@@ -173,7 +197,7 @@ public class Luke {
         return new Deadline(description, by);
     }
 
-    private static int parseTaskIndex(String input, ArrayList<Task> tasks, String commandWord)
+    private static int parseTaskIndex(String input, TaskList tasks, String commandWord)
             throws LukeException {
 
         if (tasks.isEmpty()) {
@@ -201,29 +225,7 @@ public class Luke {
         return oneBasedIndex - 1;
     }
 
-    private static void executeDelete(String input, ArrayList<Task> tasks, Ui ui)
-            throws LukeException {
-        int index = parseTaskIndex(input, tasks, "delete");
 
-        Task removedTask = tasks.remove(index);
-        executeStorage(tasks, storage, ui);
-
-        ui.showDeleted(removedTask, tasks.size());
-
-    }
-
-    private static void addAndSaveTask(ArrayList<Task> tasks, Task t, Storage storage, Ui ui) {
-        tasks.add(t);
-        executeStorage(tasks, storage, ui);
-    }
-
-    private static void executeStorage(ArrayList<Task> tasks, Storage storage, Ui ui) {
-        try {
-            storage.save(tasks);
-        } catch (IOException e) {
-            ui.showError("OOPS!!! I couldn't save your tasks to disk.");
-        }
-    }
 
 
 }

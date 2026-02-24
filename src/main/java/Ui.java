@@ -43,14 +43,14 @@ public class Ui {
         System.out.println(LINE);
     }
 
-    public void showList(java.util.ArrayList<Task> tasks) {
+    public void showList(TaskList tasks) {
         System.out.println(LINE);
         if (tasks.isEmpty()) {
             System.out.println(SPACE + "Your list is empty");
         } else {
             System.out.println(SPACE + " Here are the tasks in your list:");
             int index = 1;
-            for (Task task : tasks) {
+            for (Task task : tasks.asList()) {
                 System.out.println(SPACE + " " + index + ". " + task);
                 index++;
             }

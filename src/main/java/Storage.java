@@ -82,11 +82,11 @@ public class Storage {
         }
     }
 
-    public void save(ArrayList<Task> tasks) throws IOException {
+    public void save(TaskList tasks) throws IOException {
         Files.createDirectories(filePath.getParent());
 
         ArrayList<String> lines = new ArrayList<>();
-        for (Task t : tasks) {
+        for (Task t : tasks.asList()) {
             lines.add(encode(t));
         }
 
