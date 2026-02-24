@@ -36,4 +36,16 @@ public class TaskList {
     public ArrayList<Task> asList() {
         return tasks;
     }
+
+    public ArrayList<Task> findByKeyword(String keyword) {
+        ArrayList<Task> matches = new ArrayList<>();
+        String key = keyword.trim().toLowerCase();
+
+        for (Task t : tasks) {
+            if (t.getDescription().toLowerCase().contains(key)) {
+                matches.add(t);
+            }
+        }
+        return matches;
+    }
 }
