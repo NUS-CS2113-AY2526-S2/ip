@@ -1,3 +1,5 @@
+package seedu.luke.ui;
+
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;

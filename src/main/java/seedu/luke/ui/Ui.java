@@ -1,4 +1,9 @@
+package seedu.luke.ui;
+
 import java.util.Scanner;
+
+import seedu.luke.task.Task;
+import seedu.luke.task.TaskList;
 
 public class Ui {
     private static final String LINE =

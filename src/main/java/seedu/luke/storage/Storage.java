@@ -1,8 +1,16 @@
+package seedu.luke.storage;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+
+import seedu.luke.task.Deadline;
+import seedu.luke.task.Event;
+import seedu.luke.task.Task;
+import seedu.luke.task.TaskList;
+import seedu.luke.task.Todo;
 
 public class Storage {
     private final Path filePath;

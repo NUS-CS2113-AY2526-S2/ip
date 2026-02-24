@@ -1,3 +1,5 @@
+package seedu.luke.task;
+
 public class Todo extends Task {
 
     /**

@@ -1,6 +1,15 @@
+package seedu.luke;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+
+import seedu.luke.exception.LukeException;
+import seedu.luke.parser.Parser;
+import seedu.luke.storage.Storage;
+import seedu.luke.task.Task;
+import seedu.luke.task.TaskList;
+import seedu.luke.ui.Ui;
 
 public class Luke {
     public static final String BYE = "bye";

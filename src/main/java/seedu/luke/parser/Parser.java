@@ -1,3 +1,12 @@
+package seedu.luke.parser;
+
+import seedu.luke.task.Deadline;
+import seedu.luke.task.Event;
+import seedu.luke.task.Task;
+import seedu.luke.task.TaskList;
+import seedu.luke.task.Todo;
+import seedu.luke.exception.LukeException;
+
 public class Parser {
 
 

@@ -1,3 +1,5 @@
+package seedu.luke.task;
+
 import java.util.ArrayList;
 
 public class TaskList {
