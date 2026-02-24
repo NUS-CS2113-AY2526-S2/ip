@@ -1,7 +1,110 @@
-Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
-
+____________________________________________________________
+ Hello! I'm Dude!
+ What can I do for you?
+____________________________________________________________
+____________________________________________________________
+ Got it. I've added this task:
+   [T][ ] read book
+ Now you have 1 tasks in the list.
+____________________________________________________________
+____________________________________________________________
+ Got it. I've added this task:
+   [T][ ] return book
+ Now you have 2 tasks in the list.
+____________________________________________________________
+____________________________________________________________
+ Got it. I've added this task:
+   [D][ ] submit report (by: Sunday)
+ Now you have 3 tasks in the list.
+____________________________________________________________
+____________________________________________________________
+ Got it. I've added this task:
+   [E][ ] project meeting (from: Mon 2pm to: 4pm)
+ Now you have 4 tasks in the list.
+____________________________________________________________
+____________________________________________________________
+ Here are the tasks in your list:
+ 1.[T][ ] read book
+ 2.[T][ ] return book
+ 3.[D][ ] submit report (by: Sunday)
+ 4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+____________________________________________________________
+____________________________________________________________
+ Nice! I've marked this task as done:
+   [T][X] read book
+____________________________________________________________
+____________________________________________________________
+ Here are the tasks in your list:
+ 1.[T][X] read book
+ 2.[T][ ] return book
+ 3.[D][ ] submit report (by: Sunday)
+ 4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+____________________________________________________________
+____________________________________________________________
+ OK, I've marked this task as not done yet:
+   [T][ ] read book
+____________________________________________________________
+____________________________________________________________
+ Here are the tasks in your list:
+ 1.[T][ ] read book
+ 2.[T][ ] return book
+ 3.[D][ ] submit report (by: Sunday)
+ 4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+____________________________________________________________
+____________________________________________________________
+ Nice! I've marked this task as done:
+   [T][X] return book
+____________________________________________________________
+____________________________________________________________
+ Nice! I've marked this task as done:
+   [D][X] submit report (by: Sunday)
+____________________________________________________________
+____________________________________________________________
+ Here are the tasks in your list:
+ 1.[T][ ] read book
+ 2.[T][X] return book
+ 3.[D][X] submit report (by: Sunday)
+ 4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+____________________________________________________________
+____________________________________________________________
+ Dude says: The description of a todo cannot be empty. Usage: todo <description>
+____________________________________________________________
+____________________________________________________________
+ Dude says: The description of a deadline cannot be empty. Usage: deadline <description> /by <time>
+____________________________________________________________
+____________________________________________________________
+ Dude says: The description of an event cannot be empty. Usage: event <description> /from <start> /to <end>
+____________________________________________________________
+____________________________________________________________
+ Dude says: Missing '/by' in deadline command. Usage: deadline <description> /by <time>
+____________________________________________________________
+____________________________________________________________
+ Dude says: Missing '/from' or '/to' in event command. Usage: event <description> /from <start> /to <end>
+____________________________________________________________
+____________________________________________________________
+ Dude says: Please provide a task number. Usage: mark <task number>
+____________________________________________________________
+____________________________________________________________
+ Dude says: Please provide a task number. Usage: unmark <task number>
+____________________________________________________________
+____________________________________________________________
+ Dude says: 'abc' is not a valid number. Usage: mark <task number>
+____________________________________________________________
+____________________________________________________________
+ Dude says: 'xyz' is not a valid number. Usage: unmark <task number>
+____________________________________________________________
+____________________________________________________________
+ Dude says: Task number 999 is out of range. You have 4 task(s).
+____________________________________________________________
+____________________________________________________________
+ Dude says: Task number 0 is out of range. You have 4 task(s).
+____________________________________________________________
+____________________________________________________________
+ Dude says: Hey, I don't understand what 'invalid command' means. Try: todo, deadline, event, list, mark, unmark, delete, bye.
+____________________________________________________________
+____________________________________________________________
+ Dude says: Hey, I don't understand what 'blah' means. Try: todo, deadline, event, list, mark, unmark, delete, bye.
+____________________________________________________________
+____________________________________________________________
+ Bye. Hope to see you again soon!
+____________________________________________________________
