@@ -105,16 +105,13 @@ public class Luke {
      * @param input Full user command (e.g., "mark 2").
      * @param tasks Current list of tasks.
      */
-    private static void executeMark(String input, ArrayList<Task> tasks) throws LukeException {
+    private static void executeMark(String input, ArrayList<Task> tasks, Ui ui) throws LukeException {
         int taskNumber = parseTaskIndex(input, tasks, "mark");
         Task task = tasks.get(taskNumber);
         task.markDone();
         executeStorage(tasks, storage);
 
-        System.out.println(LINE);
-        System.out.println(SPACE + " Nice! I've marked this task as done:");
-        System.out.println(SPACE + "   " + task);
-        System.out.println(LINE);
+        ui.showMarked(task);
     }
 
     /**
