@@ -136,7 +136,10 @@ public class Parser {
             throw new LukeException("OOPS!!! Event description and time cannot be empty.");
         }
 
-        return new Event(description, from, to);
+        LocalDateTime fromLocalDateTime = DateTimeUtil.parseDeadlineDateTime(from);
+        LocalDateTime toLocalDateTime = DateTimeUtil.parseDeadlineDateTime(to);
+
+        return new Event(description, fromLocalDateTime, toLocalDateTime);
     }
 
     public static int parseTaskIndex(String input, TaskList tasks, String commandWord)
