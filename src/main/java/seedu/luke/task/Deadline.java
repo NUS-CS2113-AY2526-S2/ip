@@ -1,31 +1,26 @@
 package seedu.luke.task;
 
-public class Deadline extends Task {
-    private final String by;
+import seedu.luke.parser.DateTimeUtil;
+import java.time.LocalDateTime;
 
-    /**
-     * Creates a deadline task with a description and a due time.
-     *
-     * @param description Task description.
-     * @param by          Due time information (as provided by the user).
-     */
-    public Deadline(String description, String by) {
+public class Deadline extends Task {
+    private final LocalDateTime by;
+
+    public Deadline(String description, LocalDateTime by) {
         super(description);
         this.by = by;
     }
 
-    public String getBy() {
+    public LocalDateTime getBy() {
         return by;
     }
 
+    public String getByForStorage() {
+        return DateTimeUtil.formatForStorage(by);
+    }
 
-    /**
-     * Returns the UI string for a deadline task, including its due time.
-     *
-     * @return Formatted deadline string.
-     */
     @Override
     public String toString() {
-        return "[D]" + super.toString() + " (by: " + by + ")";
+        return "[D]" + super.toString() + " (by: " + DateTimeUtil.formatForUi(by) + ")";
     }
 }

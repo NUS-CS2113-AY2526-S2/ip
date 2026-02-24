@@ -17,6 +17,9 @@ import seedu.luke.command.ListCommand;
 import seedu.luke.command.modify.MarkCommand;
 import seedu.luke.command.add.TodoCommand;
 import seedu.luke.command.modify.UnmarkCommand;
+import seedu.luke.parser.DateTimeUtil;
+
+import java.time.LocalDateTime;
 
 public class Parser {
 
@@ -103,8 +106,9 @@ public class Parser {
             throw new LukeException("OOPS!!! Deadline description and time cannot be empty.");
         }
 
+        LocalDateTime byLocalDateTime = DateTimeUtil.parseDeadlineDateTime(by);
 
-        return new Deadline(description, by);
+        return new Deadline(description, byLocalDateTime);
     }
 
     /**
