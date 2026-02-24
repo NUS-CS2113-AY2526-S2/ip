@@ -64,7 +64,22 @@ public class Storage {
                     break;
                 case "E":
                     if (parts.length == 5) {
-                        task = new Event(parts[2], parts[3], parts[4]);
+                        String desc = parts[2].trim();
+                        String fromString = parts[3].trim();
+                        String toString = parts[4].trim(); 
+
+                        try {
+                            LocalDateTime from = DateTimeUtil.parseDeadlineDateTime(fromString);
+                            LocalDateTime to = DateTimeUtil.parseDeadlineDateTime(toString);
+
+                            if (to.isBefore(from)) {
+                                task = null;
+                            } else {
+                                task = new Event(desc, from, to);
+                            }
+                        } catch (LukeException e) {
+                            task = null;
+                        }
                     }
                     break;
                 default:
