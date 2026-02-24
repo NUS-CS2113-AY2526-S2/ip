@@ -1,37 +1,40 @@
 package seedu.luke.task;
 
-public class Event extends Task {
-    private final String from;
-    private final String to;
+import java.time.LocalDateTime;
 
-    /**
-     * Creates an event task with a description and a time range.
-     *
-     * @param description Task description.
-     * @param from        Start time information (as provided by the user).
-     * @param to          End time information (as provided by the user).
-     */
-    public Event(String description, String from, String to) {
+import seedu.luke.parser.DateTimeUtil;
+
+public class Event extends Task {
+    private final LocalDateTime from;
+    private final LocalDateTime to;
+
+    public Event(String description, LocalDateTime from, LocalDateTime to) {
         super(description);
         this.from = from;
         this.to = to;
     }
 
-    public String getFrom() {
+    public LocalDateTime getFrom() {
         return from;
     }
 
-    public String getTo() {
+    public LocalDateTime getTo() {
         return to;
     }
 
-    /**
-     * Returns the UI string for an event task, including its time range.
-     *
-     * @return Formatted event string.
-     */
+    public String getFromForStorage() {
+        return DateTimeUtil.formatForStorage(from);
+    }
+
+    public String getToForStorage() {
+        return DateTimeUtil.formatForStorage(to);
+    }
+
+
     @Override
     public String toString() {
-        return "[E]" + super.toString() + " (from: " + from + " to: " + to + ")";
+        return "[E]" + super.toString()
+                + " (from: " + DateTimeUtil.formatForUi(from)
+                + " to: " + DateTimeUtil.formatForUi(to) + ")";
     }
 }
