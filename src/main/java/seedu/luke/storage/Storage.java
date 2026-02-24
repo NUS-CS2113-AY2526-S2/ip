@@ -97,7 +97,8 @@ public class Storage {
             return "D | " + done + " | " + d.getDescription() + " | " + d.getByForStorage();
         } else {
             Event e = (Event) t;
-            return "E | " + done + " | " + e.getDescription() + " | " + e.getFrom() + " | " + e.getTo();
+            return "E | " + done + " | " + e.getDescription() + " | " + e.getFromForStorage() + " | "
+                    + e.getToForStorage();
         }
     }
 
