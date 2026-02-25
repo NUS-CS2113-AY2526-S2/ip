@@ -23,12 +23,20 @@ public class TaskList {
         taskArrayList.get(taskNumber - 1).setTaskStatus(true);
     }
 
-    public void unMarkTask(int taskNumber) {
-        taskArrayList.get(taskNumber - 1).setTaskStatus(false);
-    }
+    public void unMarkTask(int taskNumber) { taskArrayList.get(taskNumber - 1).setTaskStatus(false); }
 
     public Task getTask(int taskNumber) {
         return taskArrayList.get(taskNumber - 1);
+    }
+
+    public ArrayList<Task> findTasks(String keyword) {
+        ArrayList<Task> matchingTasks = new ArrayList<>();
+        for (Task task : taskArrayList) {
+            if (task.taskDescription.toLowerCase().contains(keyword.toLowerCase())) {
+                matchingTasks.add(task);
+            }
+        }
+        return matchingTasks;
     }
 
     public ArrayList<Task> getTaskArrayList() {
