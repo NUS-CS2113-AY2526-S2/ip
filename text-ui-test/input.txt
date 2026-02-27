@@ -1,0 +1,27 @@
+todo read book
+deadline return book /by 25 02 2026 1800
+event project meeting /from 25 02 2026 0900 /to 26 02 2026 1700
+todo gym
+deadline submit report /by 28 02 2026 2359
+event dinner /from 25 02 2026 1900 /to 25 02 2026 2100
+mark 2
+mark 6
+list
+unmark 2
+unmark 6
+list
+todo
+mark 1000
+unmark 10000
+event
+deadline dodod
+todo
+blah
+delete
+delete 1
+list
+todo readbook
+deadline readbook /by 02 05 2026 1420
+list
+find readbook
+bye
