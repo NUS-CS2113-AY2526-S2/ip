@@ -1,0 +1,15 @@
+list
+todo Eat lunch
+deadline return book /by Sunday
+event project meeting /from Mon 2pm /to Mon 4pm
+list
+mark 2
+list
+unmark 2
+list
+find eoldm
+find book
+mark 999
+uducsdncsoww
+delete 1
+bye
