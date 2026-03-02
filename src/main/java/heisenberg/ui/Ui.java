@@ -92,4 +92,17 @@ public class Ui {
         }
         printLine();
     }
+
+    public void showFound(TaskList results) {
+        printLine();
+        if (results.getSize() == 0) {
+            System.out.println(INDENT + "No matching tasks found. Maybe try cooking up a different keyword.");
+        } else {
+            System.out.println(INDENT + "Jesse, here are the matching tasks:");
+            for (int i = 0; i < results.getSize(); i++) {
+                System.out.println(INDENT + (i + 1) + "." + results.getTask(i));
+            }
+        }
+        printLine();
+    }
 }
