@@ -81,7 +81,7 @@ public class TaskList {
     public TaskList findTasks(String keyword) {
         TaskList results = new TaskList();
         for (Task task : tasks) {
-            if (task.toString().toLowerCase().contains(keyword.toLowerCase())) {
+            if (task.description.toLowerCase().contains(keyword.toLowerCase())) {
                 results.addTask(task);
             }
         }
