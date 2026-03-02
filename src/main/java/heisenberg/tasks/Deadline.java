@@ -35,12 +35,22 @@ public class Deadline extends Task {
         this.byDate = parsed;
     }
 
+    /**
+     * Returns the string representation of this task for saving to file.
+     *
+     * @return A formatted string suitable for file storage.
+     */
     @Override
     public String toFileFormat() {
         String savedBy = (byDate != null) ? byDate.toString() : rawBy;
         return "D | " + (isDone ? 1 : 0) + " | " + description + " | " + savedBy;
     }
 
+    /**
+     * Returns the string representation of this task for display to the user.
+     *
+     * @return A formatted string for display.
+     */
     @Override
     public String toString() {
         String formattedBy = (byDate != null) ? byDate.format(OUTPUT_FORMAT) : rawBy;

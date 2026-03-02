@@ -20,14 +20,25 @@ public class Ui {
 
     private final Scanner in;
 
+    /**
+     * Creates a Ui instance with a new Scanner reading from standard input.
+     */
     public Ui() {
         this.in = new Scanner(System.in);
     }
 
+    /**
+     * Reads and returns the next line of user input.
+     *
+     * @return The user's input string.
+     */
     public String readCommand() {
         return in.nextLine();
     }
 
+    /**
+     * Displays the welcome message and logo.
+     */
     public void showWelcome() {
         System.out.println(HORIZONTAL_LINE);
         System.out.println("Say My Name\n" + LOGO);
@@ -36,6 +47,9 @@ public class Ui {
         System.out.println(HORIZONTAL_LINE);
     }
 
+    /**
+     * Displays the goodbye message.
+     */
     public void showGoodbye() {
         printLine();
         System.out.println(INDENT + "You don't need a regular chatbot. You need a *criminal* chatbot.");
@@ -43,10 +57,18 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Prints a horizontal divider line.
+     */
     public void printLine() {
         System.out.println(INDENT + HORIZONTAL_LINE);
     }
 
+    /**
+     * Displays an error message with a Heisenberg-themed prefix.
+     *
+     * @param message The error message to display.
+     */
     public void showError(String message) {
         printLine();
         System.out.println(INDENT + HeisenbergMessages.getErrorMessage());
@@ -54,6 +76,12 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Displays a confirmation message after a task is deleted.
+     *
+     * @param task The task that was deleted.
+     * @param count The number of tasks remaining in the list.
+     */
     public void showDeleted(Task task, int count) {
         printLine();
         System.out.println(INDENT + "Jesse, I've removed this task:");
@@ -62,6 +90,12 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Displays a confirmation message after a task is added.
+     *
+     * @param task The task that was added.
+     * @param count The total number of tasks now in the list.
+     */
     public void showAdded(Task task, int count) {
         printLine();
         System.out.println(INDENT + HeisenbergMessages.getAddMessage());
@@ -70,6 +104,11 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Displays a confirmation message after a task is marked as done.
+     *
+     * @param task The task that was marked.
+     */
     public void showMarked(Task task) {
         printLine();
         System.out.println(INDENT + HeisenbergMessages.getMarkMessage());
@@ -77,6 +116,11 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Displays a confirmation message after a task is marked as not done.
+     *
+     * @param task The task that was unmarked.
+     */
     public void showUnmarked(Task task) {
         printLine();
         System.out.println(INDENT + HeisenbergMessages.getUnmarkMessage());
@@ -84,6 +128,11 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Displays all tasks in the task list, or a message if the list is empty.
+     *
+     * @param taskList The task list to display.
+     */
     public void showList(TaskList taskList) {
         printLine();
         if (taskList.getSize() == 0) {
@@ -97,6 +146,11 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Displays the results of a find command, or a message if no tasks matched.
+     *
+     * @param results The TaskList containing matching tasks.
+     */
     public void showFound(TaskList results) {
         printLine();
         if (results.getSize() == 0) {

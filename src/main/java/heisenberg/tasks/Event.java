@@ -24,7 +24,7 @@ public class Event extends Task {
      *
      * @param description The event description.
      * @param from The start date string (e.g., "2026-03-06" or "Mon 2pm").
-     * @param to The end date string (e.g., "22026-03-07" or "4pm").
+     * @param to The end date string (e.g., "2026-03-07" or "4pm").
      */
     public Event(String description, String from, String to) {
         super(description);
@@ -34,6 +34,12 @@ public class Event extends Task {
         this.toDate = tryParse(to);
     }
 
+    /**
+     * Attempts to parse a date string in yyyy-MM-dd format.
+     *
+     * @param dateStr The date string to parse.
+     * @return A {@code LocalDate} if parsing succeeds, or {@code null} otherwise.
+     */
     private static LocalDate tryParse(String dateStr) {
         try {
             return LocalDate.parse(dateStr, INPUT_FORMAT);
@@ -42,6 +48,11 @@ public class Event extends Task {
         }
     }
 
+    /**
+     * Returns the string representation of this task for saving to file.
+     *
+     * @return A formatted string suitable for file storage.
+     */
     @Override
     public String toFileFormat() {
         String savedFrom = (fromDate != null) ? fromDate.toString() : rawFrom;
@@ -49,6 +60,11 @@ public class Event extends Task {
         return "E | " + (isDone ? 1 : 0) + " | " + description + " | " + savedFrom + " | " + savedTo;
     }
 
+    /**
+     * Returns the string representation of this task for display to the user.
+     *
+     * @return A formatted string for display.
+     */
     @Override
     public String toString() {
         String formattedFrom = (fromDate != null) ? fromDate.format(OUTPUT_FORMAT) : rawFrom;

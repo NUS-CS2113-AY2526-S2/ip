@@ -31,6 +31,13 @@ public class Parser {
     private static final String EVENT_FROM_PREFIX = "/from";
     private static final String EVENT_TO_PREFIX = "/to";
 
+    /**
+     * Parses the given input string and returns the corresponding Command.
+     *
+     * @param input The full user input string.
+     * @return The Command corresponding to the user input.
+     * @throws HeisenbergException If the input is unrecognised or malformed.
+     */
     public static Command parse(String input) throws HeisenbergException {
         String commandWord = input.split(" ", 2)[0].toLowerCase();
 
@@ -54,6 +61,13 @@ public class Parser {
         };
     }
 
+    /**
+     * Parses the description from a todo command input.
+     *
+     * @param input The full user input string.
+     * @return The todo description.
+     * @throws HeisenbergException If the description is empty.
+     */
     private static String parseTodo(String input) throws HeisenbergException {
         String description = input.replaceFirst(COMMAND_TODO, "").trim();
         if (description.isEmpty()) {
@@ -62,6 +76,13 @@ public class Parser {
         return description;
     }
 
+    /**
+     * Parses the description and due date from a deadline command input.
+     *
+     * @param input The full user input string.
+     * @return A string array where index 0 is the description and index 1 is the due date.
+     * @throws HeisenbergException If the format is invalid or fields are missing.
+     */
     private static String[] parseDeadline(String input) throws HeisenbergException {
         if (!input.contains(DEADLINE_PREFIX)) {
             throw new HeisenbergException("Missing '" + DEADLINE_PREFIX + "' for the deadline. Stay focused!");
@@ -77,6 +98,13 @@ public class Parser {
         return new String[]{description, by};
     }
 
+    /**
+     * Parses the description, start time, and end time from an event command input.
+     *
+     * @param input The full user input string.
+     * @return A string array where index 0 is the description, index 1 is from, index 2 is to.
+     * @throws HeisenbergException If the format is invalid or fields are missing.
+     */
     private static String[] parseEvent(String input) throws HeisenbergException {
         if (!input.contains(EVENT_FROM_PREFIX) || !input.contains(EVENT_TO_PREFIX)) {
             throw new HeisenbergException("Events need a '" + EVENT_FROM_PREFIX + "' and '" + EVENT_TO_PREFIX + "'. Apply yourself!");
@@ -98,6 +126,13 @@ public class Parser {
         return new String[]{description, from, to};
     }
 
+    /**
+     * Parses the search keyword from a find command input.
+     *
+     * @param input The full user input string.
+     * @return The search keyword.
+     * @throws HeisenbergException If the keyword is empty.
+     */
     private static String parseKeyword(String input) throws HeisenbergException {
         String keyword = input.replaceFirst(COMMAND_FIND, "").trim();
         if (keyword.isEmpty()) {
@@ -106,6 +141,14 @@ public class Parser {
         return keyword;
     }
 
+    /**
+     * Parses the task index from a mark, unmark, or delete command input.
+     *
+     * @param input The full user input string.
+     * @param command The command word, used in error messages.
+     * @return The index of the task.
+     * @throws HeisenbergException If the index is missing or not a valid number.
+     */
     private static int parseIndex(String input, String command) throws HeisenbergException {
         String[] parts = input.split(" ");
         if (parts.length < 2) {

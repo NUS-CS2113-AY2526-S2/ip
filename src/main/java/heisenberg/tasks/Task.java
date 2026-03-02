@@ -41,8 +41,18 @@ public abstract class Task {
         this.isDone = false;
     }
 
+    /**
+     * Returns the string representation of the task for saving to file.
+     *
+     * @return A formatted string suitable for file storage.
+     */
     public abstract String toFileFormat();
 
+    /**
+     * Returns the string representation of the task for display to the user.
+     *
+     * @return A formatted string for display.
+     */
     @Override
     public String toString() {
         return "[" + getStatusIcon() + "] " + description;
