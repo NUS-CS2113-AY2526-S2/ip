@@ -1,6 +1,13 @@
 package heisenberg.parser;
 
-import heisenberg.commands.*;
+import heisenberg.commands.AddCommand;
+import heisenberg.commands.Command;
+import heisenberg.commands.DeleteCommand;
+import heisenberg.commands.ExitCommand;
+import heisenberg.commands.FindCommand;
+import heisenberg.commands.ListCommand;
+import heisenberg.commands.MarkCommand;
+import heisenberg.commands.UnmarkCommand;
 import heisenberg.exceptions.HeisenbergException;
 import heisenberg.tasks.Deadline;
 import heisenberg.tasks.Event;
@@ -18,6 +25,7 @@ public class Parser {
     public static final String COMMAND_DELETE = "delete";
     public static final String COMMAND_BYE = "bye";
     public static final String COMMAND_LIST = "list";
+    public static final String COMMAND_FIND = "find";
 
     private static final String DEADLINE_PREFIX = "/by";
     private static final String EVENT_FROM_PREFIX = "/from";
@@ -40,6 +48,7 @@ public class Parser {
                 String[] eParts = parseEvent(input);
                 yield new AddCommand(new Event(eParts[0], eParts[1], eParts[2]));
             }
+            case COMMAND_FIND -> new FindCommand(parseKeyword(input));
             case COMMAND_BYE -> new ExitCommand();
             default -> throw new HeisenbergException("I don't know what that means. Speak up!");
         };
@@ -87,6 +96,14 @@ public class Parser {
             throw new HeisenbergException("Events need a description, from, and to. Don't be sloppy.");
         }
         return new String[]{description, from, to};
+    }
+
+    private static String parseKeyword(String input) throws HeisenbergException {
+        String keyword = input.replaceFirst(COMMAND_FIND, "").trim();
+        if (keyword.isEmpty()) {
+            throw new HeisenbergException("You need to give me a keyword to search for, Jesse!");
+        }
+        return keyword;
     }
 
     private static int parseIndex(String input, String command) throws HeisenbergException {
