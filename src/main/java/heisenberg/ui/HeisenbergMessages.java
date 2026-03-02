@@ -51,6 +51,9 @@ public class HeisenbergMessages {
 
     /**
      * Returns a random message from the given array, or the first one if in test mode.
+     *
+     * @param phrases The array of phrases to choose from.
+     * @return A randomly selected phrase, or the first phrase in test mode.
      */
     private static String getRandom(String[] phrases) {
         if (isTestMode) {
@@ -59,18 +62,38 @@ public class HeisenbergMessages {
         return phrases[random.nextInt(phrases.length)];
     }
 
+    /**
+     * Returns a random add message.
+     *
+     * @return A phrase to display when a task is added.
+     */
     public static String getAddMessage() {
         return getRandom(ADD_PHRASES);
     }
 
+    /**
+     * Returns a random mark message.
+     *
+     * @return A phrase to display when a task is marked as done.
+     */
     public static String getMarkMessage() {
         return getRandom(MARK_PHRASES);
     }
 
+    /**
+     * Returns a random unmark message.
+     *
+     * @return A phrase to display when a task is marked as not done.
+     */
     public static String getUnmarkMessage() {
         return getRandom(UNMARK_PHRASES);
     }
 
+    /**
+     * Returns a random error message.
+     *
+     * @return A phrase to display when an error occurs.
+     */
     public static String getErrorMessage() {
         return getRandom(ERROR_PHRASES);
     }

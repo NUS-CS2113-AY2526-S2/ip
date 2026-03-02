@@ -12,13 +12,27 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
+/**
+ * Handles loading and saving of tasks to a file.
+ */
 public class Storage {
     private final String filePath;
 
+    /**
+     * Creates a Storage instance with the specified file path.
+     *
+     * @param filePath The path to the file used for saving and loading tasks.
+     */
     public Storage(String filePath) {
         this.filePath = filePath;
     }
 
+    /**
+     * Loads tasks from the file into the given task list.
+     *
+     * @param tasks The TaskList to load tasks into.
+     * @throws HeisenbergException If an error occurs while reading the file.
+     */
     public void load(TaskList tasks) throws HeisenbergException {
         File file = new File(filePath);
         if (!file.exists()) {
@@ -41,6 +55,12 @@ public class Storage {
         }
     }
 
+    /**
+     * Saves all tasks in the given task list to the file.
+     *
+     * @param tasks The TaskList to save.
+     * @throws HeisenbergException If an error occurs while writing to the file.
+     */
     public void save(TaskList tasks) throws HeisenbergException {
         try {
             File file = new File(filePath);
@@ -63,9 +83,14 @@ public class Storage {
         }
     }
 
+    /**
+     * Parses a single line from the save file into a Task object.
+     *
+     * @param line The line to parse.
+     * @return The parsed Task, or {@code null} if parsing fails.
+     */
     private Task parseTaskFromFile(String line) {
         String[] parts = line.split(" \\| ");
-        //Validation
         if (parts.length < 3) {
             return null;
         }
