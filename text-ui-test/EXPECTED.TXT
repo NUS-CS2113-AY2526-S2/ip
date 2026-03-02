@@ -1,7 +1,123 @@
 Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
+ __  __                      
+|  \/  | ___ _ __ ___  ____ 
+| |\/| |/ _ \ '_ ` _ \|_  / 
+| |  | |  __/ | | | | |/ /  
+|_|  |_|\___|_| |_| |_/___| 
+Want a cookie? Dowan give then how?
 
+___________________________________________________________
+
+Got it. I've added this task:
+  [T][ ] read book
+Now you have 1 tasks in the list.
+___________________________________________________________
+___________________________________________________________
+
+Got it. I've added this task:
+  [D][ ] return book (by: Sunday)
+Now you have 2 tasks in the list.
+___________________________________________________________
+___________________________________________________________
+
+Got it. I've added this task:
+  [T][ ] join sports club
+Now you have 3 tasks in the list.
+___________________________________________________________
+___________________________________________________________
+
+Got it. I've added this task:
+  [E][ ] project meeting (from: Mon 2pm to: 4pm)
+Now you have 4 tasks in the list.
+___________________________________________________________
+___________________________________________________________
+
+Here are your tasks. Stop procrastinating:
+1.[T][ ] read book
+2.[D][ ] return book (by: Sunday)
+3.[T][ ] join sports club
+4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+___________________________________________________________
+___________________________________________________________
+
+Fine. You can have this one:
+  [T][X] read book
+___________________________________________________________
+___________________________________________________________
+
+Fine. You can have this one:
+  [E][X] project meeting (from: Mon 2pm to: 4pm)
+___________________________________________________________
+___________________________________________________________
+
+Here are your tasks. Stop procrastinating:
+1.[T][X] read book
+2.[D][ ] return book (by: Sunday)
+3.[T][ ] join sports club
+4.[E][X] project meeting (from: Mon 2pm to: 4pm)
+___________________________________________________________
+___________________________________________________________
+
+SEE, you're not done yet:
+  [T][ ] read book
+___________________________________________________________
+___________________________________________________________
+
+OI. I don't know what that means.
+Please follow the given input format:
+Correct format: todo <description> | Correct format: deadline <description> /by <time> | Correct format: event <description> /from <start> /to <end>
+___________________________________________________________
+___________________________________________________________
+
+Stop pretending to do nothing.
+Correct format: todo <description>
+___________________________________________________________
+___________________________________________________________
+
+Deadline cannot not exist.
+Correct format: deadline <description> /by <time>
+___________________________________________________________
+___________________________________________________________
+
+You ain't running from this one.
+Correct format: deadline <description> /by <time>
+___________________________________________________________
+___________________________________________________________
+
+You ain't running from this one.
+Correct format: deadline <description> /by <time>
+___________________________________________________________
+___________________________________________________________
+
+Events are not imaginary.
+Correct format: event <description> /from <start> /to <end>
+___________________________________________________________
+___________________________________________________________
+
+An event only begins if it ends and only ends if it begins.
+Correct format: event <description> /from <start> /to <end>
+___________________________________________________________
+___________________________________________________________
+
+An event only begins if it ends and only ends if it begins.
+Correct format: event <description> /from <start> /to <end>
+___________________________________________________________
+___________________________________________________________
+
+Do you know what a number is??
+Example: mark 1
+___________________________________________________________
+___________________________________________________________
+
+Do you know what a number is??
+Example: mark 1
+___________________________________________________________
+___________________________________________________________
+
+I know you are not THAT busy. Pick a task you actually have.
+___________________________________________________________
+___________________________________________________________
+
+Bye. You better watch out.
+
+___________________________________________________________

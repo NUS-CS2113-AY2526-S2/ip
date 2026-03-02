@@ -1,0 +1,21 @@
+todo read book
+deadline return book /by Sunday
+todo join sports club
+event project meeting /from Mon 2pm /to 4pm
+list
+mark 1
+mark 4
+list
+unmark 1
+randomCommand
+todo
+deadline
+deadline return book
+deadline return book /by
+event
+event project meeting
+event project meeting /from Mon 2pm
+mark
+mark abc
+mark 100
+bye
