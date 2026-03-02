@@ -22,14 +22,26 @@ ____________________________________________________________
     ____________________________________________________________
     ____________________________________________________________
     This is 99.1% pure productivity. I've added:
-      [E][ ] project meeting (from: Mon 2pm to: 4pm)
+      [D][ ] submit report (by: Mar 15 2026)
     Now you have 3 tasks in the list.
+    ____________________________________________________________
+    ____________________________________________________________
+    This is 99.1% pure productivity. I've added:
+      [E][ ] project meeting (from: Mon 2pm to: 4pm)
+    Now you have 4 tasks in the list.
+    ____________________________________________________________
+    ____________________________________________________________
+    This is 99.1% pure productivity. I've added:
+      [E][ ] conference (from: Mar 10 2026 to: Mar 12 2026)
+    Now you have 5 tasks in the list.
     ____________________________________________________________
     ____________________________________________________________
     Jesse here is our to-do list:
     1.[T][ ] borrow book
     2.[D][ ] return book (by: Sunday)
-    3.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+    3.[D][ ] submit report (by: Mar 15 2026)
+    4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+    5.[E][ ] conference (from: Mar 10 2026 to: Mar 12 2026)
     ____________________________________________________________
     ____________________________________________________________
     Tight, Tight, Tight! Task completed:
@@ -39,7 +51,9 @@ ____________________________________________________________
     Jesse here is our to-do list:
     1.[T][X] borrow book
     2.[D][ ] return book (by: Sunday)
-    3.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+    3.[D][ ] submit report (by: Mar 15 2026)
+    4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+    5.[E][ ] conference (from: Mar 10 2026 to: Mar 12 2026)
     ____________________________________________________________
     ____________________________________________________________
     You're slipping, Jesse. I've marked this task as not done yet:
@@ -49,7 +63,97 @@ ____________________________________________________________
     Jesse here is our to-do list:
     1.[T][ ] borrow book
     2.[D][ ] return book (by: Sunday)
+    3.[D][ ] submit report (by: Mar 15 2026)
+    4.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+    5.[E][ ] conference (from: Mar 10 2026 to: Mar 12 2026)
+    ____________________________________________________________
+    ____________________________________________________________
+    Jesse, here are the matching tasks:
+    1.[T][ ] borrow book
+    2.[D][ ] return book (by: Sunday)
+    ____________________________________________________________
+    ____________________________________________________________
+    No matching tasks found. Maybe try cooking up a different keyword.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: You need to give me a keyword to search for, Jesse!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: The description of a todo cannot be empty, Jesse!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Deadlines need a description and a time. Apply yourself!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Missing '/by' for the deadline. Stay focused!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Events need a description, from, and to. Don't be sloppy.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Events need a '/from' and '/to'. Apply yourself!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Events need a '/from' and '/to'. Apply yourself!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: You need to tell me which task to mark.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Speak English! Give me a valid number.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: That task doesn't exist. Apply yourself!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: You need to tell me which task to unmark.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Speak English! Give me a valid number.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: That task doesn't exist. Apply yourself!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: You need to tell me which task to delete.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: Speak English! Give me a valid number.
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: That task doesn't exist. Apply yourself!
+    ____________________________________________________________
+    ____________________________________________________________
+    I am not in danger Skyler, I AM THE DANGER
+    Error: I don't know what that means. Speak up!
+    ____________________________________________________________
+    ____________________________________________________________
+    Jesse, I've removed this task:
+      [T][ ] borrow book
+    Now you have 4 tasks in the list.
+    ____________________________________________________________
+    ____________________________________________________________
+    Jesse here is our to-do list:
+    1.[D][ ] return book (by: Sunday)
+    2.[D][ ] submit report (by: Mar 15 2026)
     3.[E][ ] project meeting (from: Mon 2pm to: 4pm)
+    4.[E][ ] conference (from: Mar 10 2026 to: Mar 12 2026)
     ____________________________________________________________
     ____________________________________________________________
     You don't need a regular chatbot. You need a *criminal* chatbot.

@@ -1,9 +1,32 @@
 todo borrow book
 deadline return book /by Sunday
+deadline submit report /by 2026-03-15
 event project meeting /from Mon 2pm /to 4pm
+event conference /from 2026-03-10 /to 2026-03-12
 list
 mark 1
 list
 unmark 1
+list
+find book
+find nothing
+find
+todo
+deadline /by Sunday
+deadline return book
+event /from Mon 2pm /to 4pm
+event project meeting /to 4pm
+event project meeting /from Mon 2pm
+mark
+mark abc
+mark 99
+unmark
+unmark abc
+unmark 99
+delete
+delete abc
+delete 99
+blah
+delete 1
 list
 bye
