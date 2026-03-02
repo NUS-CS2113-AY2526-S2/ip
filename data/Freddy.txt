@@ -1,0 +1,7 @@
+E | 0 | huangyingrui attend 2113 lecture Friday 20 Feb 2026 | 4  |  6 pm
+D | 1 | asio | 67
+T | 0 | wqui
+E | 0 | ds | 89  |  900
+E | 1 | haha | 12  |  90
+D | 0 | ewrui | feb2
+T | 1 | uireew
