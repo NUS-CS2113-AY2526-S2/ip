@@ -86,9 +86,13 @@ public class Ui {
 
     public void showList(TaskList taskList) {
         printLine();
-        System.out.println(INDENT + "Jesse here is our to-do list:");
-        for (int i = 0; i < taskList.getSize(); i++) {
-            System.out.println(INDENT + (i + 1) + "." + taskList.getTask(i));
+        if (taskList.getSize() == 0) {
+            System.out.println(INDENT + "There's nothing in our to-do list, Jesse.");
+        } else {
+            System.out.println(INDENT + "Jesse here is our to-do list:");
+            for (int i = 0; i < taskList.getSize(); i++) {
+                System.out.println(INDENT + (i + 1) + "." + taskList.getTask(i));
+            }
         }
         printLine();
     }
