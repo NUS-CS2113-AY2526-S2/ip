@@ -1,6 +1,5 @@
 package heisenberg.tasks;
 
-import heisenberg.exceptions.HeisenbergException;
 import java.util.ArrayList;
 
 /**
@@ -35,5 +34,15 @@ public class TaskList {
 
     public Task deleteTask(int index) {
         return tasks.remove(index);
+    }
+
+    public TaskList findTasks(String keyword) {
+        TaskList results = new TaskList();
+        for (Task task : tasks) {
+            if (task.toString().toLowerCase().contains(keyword.toLowerCase())) {
+                results.addTask(task);
+            }
+        }
+        return results;
     }
 }
