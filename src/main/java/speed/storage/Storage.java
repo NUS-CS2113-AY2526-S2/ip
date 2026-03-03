@@ -113,6 +113,11 @@ public class Storage {
 
     /**
      * Converts a Task into a single-line string for storage.
+     * Format varies by task type:
+     * - Todo: "T | [0/1] | description"
+     * - Deadline: "D | [0/1] | description | deadline"
+     * - Event: "E | [0/1] | description | start | end"
+     * where [0/1] represents completion status (0=not done, 1=done).
      *
      * @param task Task to serialize.
      * @return Serialized representation of the task.
