@@ -14,6 +14,11 @@ public class Todo extends Task {
         super(description);
     }
 
+    /**
+     * Returns a string representation of the to-do task for display.
+     *
+     * @return Formatted string with [T] tag.
+     */
     @Override
     public String displayString() {
         return "[T] " + super.displayString();
