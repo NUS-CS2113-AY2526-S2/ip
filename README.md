@@ -1,26 +1,284 @@
-# Duke project template
 
-This is a project template for a greenfield Java project. It's named after the Java mascot _Duke_. Given below are instructions on how to use it.
+---
 
-## Setting up in Intellij
+# Speed User Guide
 
-Prerequisites: JDK 17, update Intellij to the most recent version.
+Speed is a command-line task management chatbot designed to help you track todos, deadlines, and events efficiently.
 
-1. Open Intellij (if you are not in the welcome screen, click `File` > `Close Project` to close the existing project first)
-1. Open the project into Intellij as follows:
-   1. Click `Open`.
-   1. Select the project directory, and click `OK`.
-   1. If there are any further prompts, accept the defaults.
-1. Configure the project to use **JDK 17** (not other versions) as explained in [here](https://www.jetbrains.com/help/idea/sdk.html#set-up-jdk).<br>
-   In the same dialog, set the **Project language level** field to the `SDK default` option.
-1. After that, locate the `src/main/java/Duke.java` file, right-click it, and choose `Run Duke.main()` (if the code editor is showing compile errors, try restarting the IDE). If the setup is correct, you should see something like the below as the output:
+Speed runs in the terminal and responds instantly to simple text commands.
+
+---
+
+# Setting Up in IntelliJ
+
+**Prerequisites:**
+
+* JDK 17
+* Latest version of IntelliJ IDEA
+
+1. Open IntelliJ.
+   (If a project is already open, click `File` → `Close Project` first.)
+
+2. Click **Open**.
+
+3. Select the project directory and click **OK**.
+
+4. If prompted, accept the default settings.
+
+5. Configure the project to use **JDK 17**:
+
+   * Go to `File` → `Project Structure` → `Project`
+   * Set **Project SDK** to JDK 17
+   * Set **Project language level** to `SDK default`
+
+6. Locate:
+
    ```
-   Hello from
-    ____        _        
-   |  _ \ _   _| | _____ 
-   | | | | | | | |/ / _ \
-   | |_| | |_| |   <  __/
-   |____/ \__,_|_|\_\___|
+   src/main/java/speed/Speed.java
    ```
 
-**Warning:** Keep the `src\main\java` folder as the root folder for Java files (i.e., don't rename those folders or move Java files to another folder outside of this folder path), as this is the default location some tools (e.g., Gradle) expect to find Java files.
+7. Right-click it and select **Run Speed.main()**.
+
+If everything is set up correctly, you should see:
+
+```
+____________________________________________________________
+YO! I'M SPEED!
+███████╗██████╗ ███████╗███████╗██████╗
+██╔════╝██╔══██╗██╔════╝██╔════╝██╔══██╗
+███████╗██████╔╝█████╗  █████╗  ██║  ██║
+╚════██║██╔═══╝ ██╔══╝  ██╔══╝  ██║  ██║
+███████║██║     ███████╗███████╗██████╔╝
+╚══════╝╚═╝     ╚══════╝╚══════╝╚═════╝
+
+WHAT CAN I DO FOR YOU BROOOO??
+Type <help> to view the list of available commands.
+____________________________________________________________
+```
+
+**Warning:**
+Keep the `src/main/java` folder structure unchanged, as tools such as Gradle expect this default layout.
+
+---
+
+# Features
+
+## Viewing Available Commands
+
+**Command:**
+
+```
+help
+```
+
+Displays a list of all supported commands.
+
+---
+
+## Listing All Tasks
+
+**Command:**
+
+```
+list
+```
+
+Displays all tasks currently stored.
+
+Tasks are numbered starting from **1**.
+
+---
+
+## Adding a Todo Task
+
+**Format:**
+
+```
+todo <description>
+```
+
+**Example:**
+
+```
+todo read chapter 3
+```
+
+If the description is empty, Speed will show:
+
+```
+Hold up! You forgot to give a description of the todo!!
+```
+
+---
+
+## Adding a Deadline Task
+
+**Format:**
+
+```
+deadline <description> /by <when>
+```
+
+**Example:**
+
+```
+deadline submit report /by 2026-03-05
+```
+
+Important:
+
+* The separator must be exactly `/by` (with spaces before and after).
+
+If the format is incorrect:
+
+```
+Follow this format bro!
+Format: deadline <description> /by <when>
+```
+
+---
+
+## Adding an Event Task
+
+**Format:**
+
+```
+event <description> /from <start time> /to <end time>
+```
+
+**Example:**
+
+```
+event project meeting /from 2pm /to 4pm
+```
+
+Important:
+
+* The separators must be exactly `/from` and `/to` (with spaces).
+
+If the format is incorrect:
+
+```
+Follow this format bro!
+Format: event <description> /from <start time> /to <end time>
+```
+
+---
+
+## Marking a Task as Done
+
+**Format:**
+
+```
+mark <task number>
+```
+
+**Example:**
+
+```
+mark 1
+```
+
+Possible errors:
+
+If no task number is given:
+
+```
+Please give me the task number as well bro.
+```
+
+If the input is not a number:
+
+```
+That's not a task number bro. -_-
+```
+
+If the number is out of range:
+
+```
+Invalid task number man. Type <list> to find the correct task number!
+```
+
+---
+
+## Unmarking a Task
+
+**Format:**
+
+```
+unmark <task number>
+```
+
+**Example:**
+
+```
+unmark 1
+```
+
+(Error messages are the same as for `mark`.)
+
+---
+
+## Deleting a Task
+
+**Format:**
+
+```
+delete <task number>
+```
+
+**Example:**
+
+```
+delete 2
+```
+
+(Error messages are the same as for `mark`.)
+
+---
+
+## Finding Tasks by Keyword
+
+**Format:**
+
+```
+find <keyword>
+```
+
+**Example:**
+
+```
+find report
+```
+
+If the keyword is missing:
+
+```
+Give me a keyword of what you want me to find bro!
+```
+
+---
+
+## Exiting Speed
+
+**Command:**
+
+```
+bye
+```
+
+Speed will exit with:
+
+```
+PEACE OUT BROTHER! GREEN APPLE!!!
+```
+
+---
+
+# Notes
+
+* Task numbers start from **1**.
+* Command keywords are case-sensitive.
+* For `deadline` and `event`, spacing around `/by`, `/from`, and `/to` must match the specified format exactly.
+
+---
