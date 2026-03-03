@@ -169,6 +169,13 @@ public class Parser {
         return new Todo(description);
     }
 
+    /**
+     * Parses a find command and extracts the keyword.
+     *
+     * @param input The full find command string.
+     * @return The keyword string.
+     * @throws SpeedException If the keyword is missing.
+     */
     private static String parseFind(String input) throws SpeedException {
         String[] parts = input.split(" ", 2);
         String keyword = parts.length < 2 ? "" : parts[1].trim();

@@ -9,6 +9,7 @@ import speed.ui.Ui;
 
 /**
  * Main class for the Speed application.
+ * Speed is a task management application that allows users to manage todos, deadlines, and events.
  */
 public class Speed {
     private Storage storage;
@@ -33,6 +34,8 @@ public class Speed {
 
     /**
      * Runs the main application loop.
+     * Continuously reads user input, parses commands, executes them, and handles errors
+     * until the user exits the application.
      */
     public void run() {
         ui.greet();
@@ -50,6 +53,11 @@ public class Speed {
         }
     }
 
+    /**
+     * Entry point of the Speed application.
+     *
+     * @param args Command line arguments (not used).
+     */
     public static void main(String[] args) {
         new Speed("./data/speed.txt").run();
     }

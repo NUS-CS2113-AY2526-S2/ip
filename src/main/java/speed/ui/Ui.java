@@ -208,6 +208,11 @@ public class Ui {
         printLine();
     }
 
+    /**
+     * Displays a list of tasks that contains the keyword
+     *
+     * @param matchedTasks The tasks that contain the desired keyword
+     */
     public void showFindList(ArrayList<Task> matchedTasks) {
         if (matchedTasks.isEmpty()) {
             printLine();
@@ -222,6 +227,5 @@ public class Ui {
             }
             printLine();
         }
-
     }
 }

@@ -21,14 +21,29 @@ public abstract class Task {
         this.isDone = false;
     }
 
+    /**
+     * Returns a string representation of the task for display.
+     *
+     * @return Formatted string showing completion status and description.
+     */
     public String displayString() {
         return "[" + (isDone ? "X" : " ") + "] " + description; // mark done task with X
     }
 
+    /**
+     * Gets the description of the task.
+     *
+     * @return The task description.
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Checks if the task is marked as done.
+     *
+     * @return true if the task is completed, false otherwise.
+     */
     public boolean isDone() {
         return isDone;
     }
@@ -40,6 +55,9 @@ public abstract class Task {
         this.isDone = true;
     }
 
+    /**
+     * Marks this task as not completed.
+     */
     public void markAsNotDone(){
         this.isDone = false;
     }
