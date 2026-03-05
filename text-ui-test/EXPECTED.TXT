@@ -1,7 +1,110 @@
-Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
+____________________________________________________________
+Hello! I'm Sigmund
+What can I do for you?
+I love Kopi C Kosong!
+____________________________________________________________
+____________________________________________________________
+ OOPS!!! I'm sorry, but I don't know what that means :-(
+____________________________________________________________
+____________________________________________________________
+No tasks! Time to take a break!
+____________________________________________________________
+____________________________________________________________
+I can help you with these commands:
 
+--- ADDING TASKS ---
+todo <description>
+   Adds a simple task.
+   Ex: todo Read book
+
+deadline <description>
+   Adds a task with a deadline.
+   (I will ask for the 'By' date in the next line)
+   Ex: deadline Return book
+
+event <description>
+   Adds an event.
+   (I will ask for 'From' and 'To' times in the next lines)
+   Ex: event Project meeting
+
+--- MANAGING TASKS ---
+list (or ls)
+   Shows all tasks in your list.
+
+mark (or tick) <task_number>
+   Marks a task as done.
+   Ex: mark 1
+
+unmark (or untick) <task_number>
+   Marks a task as not done.
+   Ex: unmark 1
+
+delete <task_number>
+   Deletes a task from your list.
+   Ex: delete 2
+
+find <keyword>
+   Finds tasks matching the specified keyword in their description.
+   Ex: find book
+
+--- OTHER ---
+help
+   Shows this help message.
+
+bye (or exit)
+   Exits the program.
+
+____________________________________________________________
+____________________________________________________________
+Got it! Added: 
+    [Todo][ ] DON'T beat my highscore
+You now have 1 tasks in the list
+____________________________________________________________
+____________________________________________________________
+By: Got it! Added: 
+    [Deadline][ ] submit my homework (by: June)
+You now have 2 tasks in the list
+____________________________________________________________
+____________________________________________________________
+From: To: Got it! Added: 
+    [Event][ ] interview (from: 6am to: 6pm)
+You now have 3 tasks in the list
+____________________________________________________________
+____________________________________________________________
+Here are the tasks in your list!
+1. [Todo][ ] DON'T beat my highscore
+2. [Deadline][ ] submit my homework (by: June)
+3. [Event][ ] interview (from: 6am to: 6pm)
+You now have 3 tasks in the list
+____________________________________________________________
+____________________________________________________________
+GREAT JOB! I've marked this task as done:
+[Todo][x] DON'T beat my highscore
+____________________________________________________________
+____________________________________________________________
+ OOPS!!! INVALID task number! CHILL OUT
+____________________________________________________________
+____________________________________________________________
+OK, I've marked this task as not done yet:
+[Deadline][ ] submit my homework (by: June)
+____________________________________________________________
+____________________________________________________________
+OK, I've marked this task as not done yet:
+[Todo][ ] DON'T beat my highscore
+____________________________________________________________
+____________________________________________________________
+The argument needs to be a number!
+____________________________________________________________
+____________________________________________________________
+The argument needs to be a number!
+____________________________________________________________
+____________________________________________________________
+Here are the tasks in your list!
+1. [Todo][ ] DON'T beat my highscore
+2. [Deadline][ ] submit my homework (by: June)
+3. [Event][ ] interview (from: 6am to: 6pm)
+You now have 3 tasks in the list
+____________________________________________________________
+____________________________________________________________
+BYE BYE! See you again!
+____________________________________________________________

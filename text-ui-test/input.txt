@@ -1,0 +1,18 @@
+hello
+list
+help
+todo DON'T beat my highscore
+deadline submit my homework
+June
+event interview
+6am
+6pm
+list
+mark 1
+mark 9999
+unmark 2
+unmark 1
+delete hellomyfriend
+mark hellomyfriend
+list
+exit
