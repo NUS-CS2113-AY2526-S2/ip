@@ -62,4 +62,3 @@ public class Speed {
         new Speed("./data/speed.txt").run();
     }
 }
-

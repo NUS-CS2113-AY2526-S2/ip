@@ -108,7 +108,7 @@ public class TaskList {
      * @param keyword The keyword to search for in task descriptions.
      * @return ArrayList of tasks that match the keyword.
      */
-    public ArrayList<Task> find (String keyword) {
+    public ArrayList<Task> find(String keyword) {
         String key = keyword.toLowerCase();
 
         ArrayList<Task> matchedTasks = (ArrayList<Task>) tasks.stream()

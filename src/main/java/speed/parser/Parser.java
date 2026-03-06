@@ -64,7 +64,7 @@ public class Parser {
             Event task = parseEvent(input);
             return new EventCommand(task);
 
-        } else if (input.equals("find") || input.startsWith("find ") ) {
+        } else if (input.equals("find") || input.startsWith("find ")) {
             String keyword = parseFind(input);
             return new FindCommand(keyword);
         } else {

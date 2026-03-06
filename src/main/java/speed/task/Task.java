@@ -51,16 +51,14 @@ public abstract class Task {
     /**
      * Marks this task as completed.
      */
-    public void markAsDone(){
+    public void markAsDone() {
         this.isDone = true;
     }
 
     /**
      * Marks this task as not completed.
      */
-    public void markAsNotDone(){
+    public void markAsNotDone() {
         this.isDone = false;
     }
-
-
 }

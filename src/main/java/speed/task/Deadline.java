@@ -4,7 +4,7 @@ package speed.task;
  * Represents a task that must be completed by a specific deadline.
  */
 public class Deadline extends Task {
-     private final String deadlineTime;
+    private final String deadlineTime;
 
     /**
      * Creates a deadline task with the specified description and deadline.
