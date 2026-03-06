@@ -6,13 +6,22 @@ import ski.ui.Ui;
 
 
 public class TaskList {
+    private ArrayList<Task> tasks;
 
-    public TaskList() {
+    public TaskList(ArrayList<Task> tasks) {
+        this.tasks = tasks;
+    }
 
+    public ArrayList<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(ArrayList<Task> tasks) {
+        this.tasks = tasks;
     }
 
     /** Adds task to current list */
-    public void addTask(ArrayList<Task> tasks, Task newTask, Ui ui) {
+    public void addTask(Task newTask, Ui ui) {
         for (Task task : tasks) {
             if (task.equals(newTask)) {
                 ui.showAddRequestFailedMessage(newTask);
@@ -25,7 +34,7 @@ public class TaskList {
     }
 
     /** Deletes task from list*/
-    public void deleteTask(ArrayList<Task> tasks, Task task, Ui ui) {
+    public void deleteTask(Task task, Ui ui) {
         String description = task.getDescription();
         int listNum = tasks.indexOf(task) + 1;
 
@@ -34,7 +43,7 @@ public class TaskList {
     }
 
     /** Updates task status accordingly to user's request of 'mark' or 'unmark' */
-    public void changeTaskStatus(ArrayList<Task> tasks, Task task, boolean status, Ui ui) {
+    public void changeTaskStatus(Task task, boolean status, Ui ui) {
         int listNum = tasks.indexOf(task) + 1;
         if (task.isDone() == status) {
             ui.showChangeTaskStatusRequestFailedMessage(listNum, task, status);
@@ -46,7 +55,7 @@ public class TaskList {
     }
 
     /** Prints current list of tasks */
-    public void showList(ArrayList<Task> tasks, Ui ui) {
+    public void showList(Ui ui) {
         if (tasks.isEmpty()) {
             ui.showListRequestEmptyMessage();
             return;

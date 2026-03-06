@@ -1,6 +1,9 @@
 package ski.ui;
 
 
+import java.nio.file.DirectoryNotEmptyException;
+import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.NoSuchFileException;
 import java.util.ArrayList;
 
 import java.io.FileNotFoundException;
@@ -18,13 +21,21 @@ public class Ski {
     private Storage storage;
     private Parser parser;
     private TaskList taskList;
-    private static ArrayList<Task> tasks = new ArrayList<>();
+    public static final String TODO = "todo";
+    public static final String DEADLINE = "deadline";
+    public static final String EVENT = "event";
+    public static final String DELETE = "delete";
+    public static final String MARK = "mark";
+    public static final String UNMARK = "unmark";
+    public static final String LIST = "list";
+    public static final String BYE = "bye";
     
     public Ski() {
         ui = new Ui();
         storage = new Storage();
         parser = new Parser();
-        taskList = new TaskList();
+        ArrayList<Task> tasks = new ArrayList<>();
+        taskList = new TaskList(tasks);
     }
 
     public void run() throws IOException {
@@ -34,19 +45,51 @@ public class Ski {
         ui.showGreetingsMessage();
 
         String listFile = "./data/list.txt";
-        storage.createDirectoryIfNotExists(listFile);
-        storage.createFileIfNotExists(listFile);
-
-        String tempFile = "./temp/temp.txt";
-        storage.createDirectoryIfNotExists(tempFile);
-        storage.createFileIfNotExists(tempFile);
-
-        storage.copyFileToAnotherFile(listFile, tempFile);
+        try {
+            storage.createDirectoryIfNotExists(listFile);
+        } catch (IOException e) {
+            ui.showFailedToCreateDirectoriesMessage(listFile, e);
+            return;
+        }
 
         try {
-            storage.printFileContents(tempFile, tasks, taskList, ui);
+            storage.createFileIfNotExists(listFile);
+        } catch (FileAlreadyExistsException e) {
+            ui.showFileAlreadyExistsMessage(listFile);
+        } catch (IOException e) {
+            ui.showFailedToCreateFileMessage(listFile, storage);
+            return;
+        }
+
+        String tempFile = "./temp/temp.txt";
+        try {
+            storage.createDirectoryIfNotExists(tempFile);
+        } catch (IOException e) {
+            ui.showFailedToCreateDirectoriesMessage(tempFile, e);
+            return;
+        }
+
+        try {
+            storage.createFileIfNotExists(tempFile);
+        } catch (FileAlreadyExistsException e) {
+            ui.showFileAlreadyExistsMessage(tempFile);
+        } catch (IOException e) {
+            ui.showFailedToCreateFileMessage(tempFile, storage);
+            return;
+        }
+
+        try {
+            storage.copyFileToAnotherFile(listFile, tempFile);
+        } catch (IOException e) {
+            ui.showFailedToCopyFileToFileMessage(listFile, tempFile, e);
+            return;
+        }
+
+        try {
+            storage.printFileContents(tempFile, taskList, ui);
         } catch (FileNotFoundException e) {
-            ui.showFileNotFoundMessage();
+            ui.showFileNotFoundMessage(tempFile);
+            return;
         }
 
         boolean isByeRequest = false;
@@ -66,61 +109,76 @@ public class Ski {
 
             Task task;
             try {
-                task = parser.parseTask(request, words, tasks, ui);
+                task = parser.parseTask(request, words, taskList, ui);
             } catch (ArrayIndexOutOfBoundsException e) {
-                ui.showMissingTaskOrDeadlineOrEventEntriesMessage();
+                ui.showMissingTaskOrDeadlineEventEntriesOrExceedingKeywordsMessage();
                 continue;
             }
 
-            if ((request.equals("delete") || request.equals("mark") || request.equals("unmark"))
+            if ((request.equals(DELETE) || request.equals(MARK) || request.equals(UNMARK))
                     && task == null) {
                 continue;
             }
 
             switch (request) {
-            case "todo":
-            case "deadline":
-            case "event":
-                taskList.addTask(tasks, task, ui);
+            case TODO:
+            case DEADLINE:
+            case EVENT:
+                taskList.addTask(task, ui);
 
                 try {
-                    storage.writeToFile(tempFile, tasks);
+                    storage.writeToFile(tempFile, taskList);
                 } catch (IOException e) {
-                    ui.showWriteToFileErrorMessage(e);
+                    ui.showWriteToFileErrorMessage(tempFile, e);
                 }
                 break;
-            case "delete":
-                taskList.deleteTask(tasks, task, ui);
+
+            case DELETE:
+                taskList.deleteTask(task, ui);
 
                 try {
-                    storage.writeToFile(tempFile,tasks);
+                    storage.writeToFile(tempFile,taskList);
                 } catch (IOException e) {
-                    ui.showWriteToFileErrorMessage(e);
+                    ui.showWriteToFileErrorMessage(tempFile, e);
                 }
                 break;
-            case "mark":
-            case "unmark":
-                taskList.changeTaskStatus(tasks, task, request.equals("mark"), ui);
+
+            case MARK:
+            case UNMARK:
+                taskList.changeTaskStatus(task, request.equals(MARK), ui);
 
                 try {
-                    storage.writeToFile(tempFile, tasks);
+                    storage.writeToFile(tempFile, taskList);
                 } catch (IOException e) {
-                    ui.showWriteToFileErrorMessage(e);
+                    ui.showWriteToFileErrorMessage(tempFile, e);
                 }
                 break;
-            case "list":
-                taskList.showList(tasks, ui);
-                break;
-            case "bye":
 
+            case LIST:
+                taskList.showList(ui);
+                break;
+
+            case BYE:
                 storage.copyFileToAnotherFile(tempFile, listFile);
 
-                storage.deleteFile(tempFile);
+                try {
+                    storage.deleteFile(tempFile);
+                } catch (NoSuchFileException e) {
+                    ui.showFileNotFoundMessage(tempFile);
+                } catch (DirectoryNotEmptyException e) {
+                    ui.showDirectoryNotEmptyMessage(tempFile, storage, e);
+                } catch (IOException e) {
+                    ui.showFailedToDeleteFileMessage(tempFile, e);
+                } catch (SecurityException e) {
+                    ui.showInsufficientPermissionForFileDeletionMessage(tempFile, e);
+                }
 
                 ui.showExitMessage();
 
                 isByeRequest = true;
+
                 break;
+
             default:
                 ui.showUnableToReadRequestMessage();
                 break;

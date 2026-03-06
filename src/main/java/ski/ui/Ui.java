@@ -1,12 +1,12 @@
 package ski.ui;
 
-import java.io.IOException;
 import java.util.ArrayList;
 
+import ski.storage.Storage;
 import ski.task.Task;
 
 public class Ui {
-    private static final String LINE_DIVIDER = "--------------------------------------------------------------";
+    private static final String LINE_DIVIDER = "-----------------------------------------------------------------------";
     private static final String OPENING = LINE_DIVIDER + System.lineSeparator();
     private static final String CLOSING = System.lineSeparator() + LINE_DIVIDER + System.lineSeparator();
     private static final String LOGO = """
@@ -102,26 +102,68 @@ public class Ui {
                 + CLOSING);
     }
 
-    public void showFileNotFoundMessage() {
-        System.out.println(OPENING + "File not found" + CLOSING);
-    }
-
     public void showInvalidRequestMessage() {
         System.out.println(OPENING + "Invalid request." + CLOSING);
     }
 
-    public void showMissingTaskOrDeadlineOrEventEntriesMessage() {
-        System.out.println(OPENING + "Missing task entry, or missing deadline/event time entries."
+    public void showMissingTaskOrDeadlineEventEntriesOrExceedingKeywordsMessage() {
+        System.out.println(OPENING + "Missing task, keyword, or deadline/event time entries."
                 + CLOSING);
     }
 
-    public void showWriteToFileErrorMessage(IOException e) {
-        System.out.println(OPENING + "Writing to file went wrong: "
+    public void showFailedToCreateDirectoriesMessage(String filePath, Exception e) {
+        System.out.println(OPENING
+                + "Failed to create directory/ies for " + filePath + e.getMessage()
+                + System.lineSeparator() + "Please create manually."
+                + CLOSING);
+    }
+
+    public void showFileAlreadyExistsMessage(String filePath) {
+        System.out.println(filePath + " exists. Proceeding...");
+    }
+
+    public void showFailedToCreateFileMessage(String filePath, Storage storage) {
+        System.out.println("Unable to create " + filePath
+                + ". Please check that " + storage.getParentPath(filePath)
+                + " exists and create " + filePath + "manually.");
+    }
+
+    public void showFailedToCopyFileToFileMessage(String sourceFile, String destinationFile, Exception e) {
+        System.out.println(OPENING
+                + "Copying " + sourceFile + " to " + destinationFile + " went wrong: " + e.getMessage()
+                + System.lineSeparator() + "Check that both " + sourceFile + " and" + destinationFile
+                + " exist and " + System.lineSeparator() + " manually create if needed."
+                + CLOSING);
+    }
+
+    public void showFileNotFoundMessage(String filePath) {
+        System.out.println(OPENING + filePath + " not found." + System.lineSeparator()
+                + "Please ensure " + filePath + " exists."
+                + CLOSING);
+    }
+
+    public void showDirectoryNotEmptyMessage(String filePath, Storage storage, Exception e) {
+        System.out.println(OPENING + storage.getParentPath(filePath)
+                + " directory not empty: " + e.getMessage() + CLOSING);
+    }
+
+    public void showFailedToDeleteFileMessage(String filePath, Exception e) {
+        System.out.println(OPENING + "Something went wrong when trying to delete "
+                + filePath + ": " + e.getMessage() + CLOSING);
+    }
+
+    public void showInsufficientPermissionForFileDeletionMessage(String filePath, Exception e) {
+        System.out.println(OPENING + "Insufficient permission to delete " + filePath + e.getMessage()
+                + CLOSING);
+    }
+
+    public void showWriteToFileErrorMessage(String filePath, Exception e) {
+        System.out.println(OPENING + "Writing to " + filePath + " went wrong: "
                 + e.getMessage() + CLOSING);
     }
 
     public void showUnableToReadRequestMessage() {
-        System.out.println(OPENING +"Not sure what you mean."+CLOSING);
+        System.out.println(OPENING + "Not sure what you mean."+ CLOSING);
     }
 
     public void showExitMessage() {
