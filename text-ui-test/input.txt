@@ -1,0 +1,35 @@
+todo borrow book
+todo
+deadline return book /by Sunday
+deadline
+deadline complete assignment
+deadline /by Sunday
+event project meeting /from Mon 2pm /to 4pm
+event
+event /from 2pm
+event /from 2pm /to 4pm
+event project meeting
+list
+mark 0
+mark borrow
+mark 5
+mark 3
+marking
+list
+find
+finding
+find book
+find test
+unmark 0
+unmark borrow
+unmark 5
+unmark 3
+unmarking
+list
+delete
+delete 0
+delete borrow
+delete 1
+list
+blah
+bye
