@@ -1,0 +1,28 @@
+todo borrow book
+list
+deadline return book /by Sunday
+event project meeting /from Mon 2pm /to 4pm
+deadline do homework /by no idea :-p
+mark 2
+unmark 2
+mark 5
+unmark 5
+random
+mark xyz
+unmark xyz
+mark
+unmark
+todo
+deadline
+event
+deadline 3
+event 4
+list
+delete 2
+delete 1
+delete 3
+list
+find task
+find read
+find a
+bye
