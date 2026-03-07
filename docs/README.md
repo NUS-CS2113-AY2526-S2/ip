@@ -10,7 +10,7 @@ Atlas is a simple command-line task management chatbot designed to help you orga
 
 1. Ensure you have Java 17 installed.
 2. Download the latest `atlas.jar` from my Github release page.
-3. Run the jar: `java -jar atlas.jar`.
+3. Navigate to it and run the jar from terminal: `java -jar "atlas.jar"`.
 4. Input commands.
 
 
@@ -168,9 +168,24 @@ Searches for matching tasks.
 
 ---
 
-## Saving
+## Help
 
-Atlas automatically saves your tasks after every command.
+Gives the list of commands in the interface itself.
+
+**Format:**
+`help`
+
+**Example:**`help`
+```
+====================================
+🌿 Atlas Help Guide 🌿
+====================================
+todo <desc>: adds a simple activity into the list.
+deadline <desc> /by <time>: adds an activity with a deadline.
+.
+.
+.
+```
 
 ---
 
