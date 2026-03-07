@@ -1,5 +1,8 @@
 package Duke;
 
+/**
+ * Represents a task that must be completed before a specified deadline.
+ */
 public class Deadline extends Task {
     protected String by;
 

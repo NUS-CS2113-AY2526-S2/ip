@@ -3,11 +3,20 @@ package Duke;
 import java.io.*;
 import java.util.ArrayList;
 
+/**
+ * Handles reading tasks from and saving tasks
+ * to the persistent storage file.
+ */
 public class Storage {
 
     private static final String FILE_PATH =
             "data" + File.separator + "duke.txt";
 
+    /**
+     * Loads tasks from the storage file and populates the task list.
+     *
+     * @param tasks list where loaded tasks will be stored
+     */
     public static void load(ArrayList<Task> tasks) {
 
         try {
@@ -49,6 +58,12 @@ public class Storage {
             System.out.println("Error loading data file.");
         }
     }
+
+    /**
+     * Saves the current list of tasks to the storage file.
+     *
+     * @param tasks list of tasks to be saved
+     */
 
     public static void save(ArrayList<Task> tasks) {
 

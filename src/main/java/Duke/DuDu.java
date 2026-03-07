@@ -1,3 +1,9 @@
+/**
+ * Entry point of the DuDu task management application.
+ *
+ * This class initializes the UI, loads stored tasks, and
+ * continuously processes user commands until the user exits.
+ */
 package Duke;
 
 import java.util.ArrayList;
