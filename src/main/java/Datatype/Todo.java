@@ -1,4 +1,4 @@
-package Main;
+package Datatype;
 
 public class Todo extends Task {
     protected String by;

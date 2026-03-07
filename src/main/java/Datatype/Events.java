@@ -1,4 +1,4 @@
-package Main;
+package Datatype;
 
 public class Events extends Task{
     protected String from;

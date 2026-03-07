@@ -1,4 +1,4 @@
-package Main;
+package Exception;
 
 public class AtlasException extends Exception {
     public AtlasException(String message) {
