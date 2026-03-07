@@ -16,6 +16,10 @@ import ski.storage.Storage;
 import ski.task.Task;
 import ski.task.TaskList;
 
+/**
+ * A command-line application that manages tasks for users.
+ * This is the entry point of the application.
+ */
 public class Ski {
     private Ui ui;
     private Storage storage;
@@ -30,7 +34,11 @@ public class Ski {
     public static final String FIND = "find";
     public static final String LIST = "list";
     public static final String BYE = "bye";
-    
+
+    /**
+     * Constructor that initializes a new instance of the Ski class with
+     * Ui, Storage, Parser and TaskList objects.
+     */
     public Ski() {
         ui = new Ui();
         storage = new Storage();
@@ -39,6 +47,14 @@ public class Ski {
         taskList = new TaskList(tasks);
     }
 
+    /**
+     * Executes file operations of creating a main and temporary text file and their parent directories
+     * if non-existent, copying contents of the main file to the temporary file, then printing the contents from
+     * the temporary file. Then reads user input and executes user requests until user inputs 'bye' request
+     * which terminates program.
+     *
+     * @throws IOException If file operations fail.
+     */
     public void run() throws IOException {
         String input;
         Scanner in = new Scanner(System.in);
@@ -112,7 +128,7 @@ public class Ski {
             try {
                 task = parser.parseTask(request, words, taskList, ui);
             } catch (ArrayIndexOutOfBoundsException e) {
-                ui.showMissingTaskOrDeadlineEventEntriesMessage();
+                ui.showMissingTaskOrKeywordOrDeadlineEventEntriesMessage();
                 continue;
             }
 
@@ -193,6 +209,12 @@ public class Ski {
         }
     }
 
+    /**
+     * Entry point of program.
+     *
+     * @param args Arguments for command-line input, not used.
+     * @throws IOException If file operations fail.
+     */
     public static void main(String[] args) throws IOException {
         new Ski().run();
     }

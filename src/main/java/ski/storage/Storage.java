@@ -19,6 +19,9 @@ import ski.task.TaskList;
 import ski.task.ToDo;
 import ski.ui.Ui;
 
+/**
+ * Represents an object that handles file operations.
+ */
 public class Storage {
     private static final String LINE_DIVIDER = "-----------------------------------------------------------------------";
     private static final String OPENING = LINE_DIVIDER + System.lineSeparator();
@@ -27,9 +30,18 @@ public class Storage {
     private static final String DEADLINE = "D";
     private static final String EVENT = "E";
 
+    /**
+     * Constructor that initializes Storage object.
+     */
     public Storage() {
     }
 
+    /**
+     * Creates parent directory/ies of file if non-existent.
+     *
+     * @param filePath Path of file for which parent directory/ies are to be created.
+     * @throws IOException If parent directory/ies failed to be created.
+     */
     public void createDirectoryIfNotExists(String filePath) throws IOException {
         Path parentDir = getParentPath(filePath);
         if (parentDir != null) {
@@ -43,23 +55,51 @@ public class Storage {
         }
     }
 
+    /**
+     * Returns path of parent directory/ies of file.
+     *
+     * @param filePath Path of file.
+     * @return Path of parent directory/ies of file.
+     */
     public Path getParentPath(String filePath) {
         Path pathList = Paths.get(filePath);
         return pathList.getParent();
     }
 
+    /**
+     * Creates file if it does not exist.
+     *
+     * @param filePath Path of file to be created.
+     * @throws IOException If file failed to be created.
+     */
     public void createFileIfNotExists(String filePath) throws IOException {
         Path pathList = Paths.get(filePath);
             Files.createFile(pathList);
             System.out.println(filePath + " not found, created " + filePath + CLOSING);
     }
 
+    /**
+     * Copies contents of file to another file.
+     *
+     * @param sourceFile Path of file to copy the contents from.
+     * @param destinationFile Path of file to copy the contents to.
+     * @throws IOException If copying of contents from file fails.
+     */
     public void copyFileToAnotherFile(String sourceFile, String destinationFile) throws IOException {
         Path pathSource = Paths.get(sourceFile);
         Path pathDestination = Paths.get(destinationFile);
         Files.copy(pathSource, pathDestination, REPLACE_EXISTING);
     }
 
+    /**
+     * Prints file contents to terminal to show user.
+     *
+     * @param filePath Path of file to print contents from.
+     * @param taskList TaskList object.
+     * @param ui Ui object, that is passed into showList() method of taskList object, to show tasks list
+     *           to user.
+     * @throws FileNotFoundException If file to print contents from does not exist.
+     */
     public void printFileContents(String filePath, TaskList taskList, Ui ui) throws FileNotFoundException {
         File f = new File(filePath);
         Scanner s = new Scanner(f);
@@ -92,6 +132,13 @@ public class Storage {
         taskList.showList(ui);
     }
 
+    /**
+     * Writes tasks from tasks list to file for storage.
+     *
+     * @param filePath Path of file to write to.
+     * @param taskList TaskList object to get tasks in String format to write to file.
+     * @throws IOException If writing to file fails.
+     */
     public void writeToFile(String filePath, TaskList taskList) throws IOException {
         FileWriter fw = new FileWriter(filePath);
         for (int i = 0; i < taskList.getTasks().size(); i++) {
@@ -103,6 +150,12 @@ public class Storage {
         fw.close();
     }
 
+    /**
+     * Deletes unnecessary file/s before terminating program.
+     *
+     * @param filePath Path of file to be deleted.
+     * @throws IOException If file deletion goes wrong.
+     */
     public void deleteFile(String filePath) throws IOException {
         Path pathFile = Paths.get(filePath);
         System.out.println(OPENING + "Deleting " + filePath + "...");

@@ -17,13 +17,25 @@ import ski.task.TaskList;
 import ski.task.ToDo;
 import ski.ui.Ui;
 
+/**
+ * Represents an object that handles parsing of user input.
+ */
 public class Parser {
 
+    /**
+     * Constructor that initializes Parser object.
+     */
     public Parser() {
 
     }
 
-    /** Returns request word from user input */
+    /**
+     * Extracts and returns request word from user input.
+     *
+     * @param words Array of String of the user input, that has 2 indices. 1st index contains the first word
+     *              of the user input, 2nd index contains the remaining words of the user input.
+     * @return User request.
+     */
     public String parseRequest(String[] words) {
         boolean notKnownRequest = !words[0].equals(TODO) && !words[0].equals(DEADLINE)
                 && !words[0].equals(EVENT) && !words[0].equals(DELETE) && !words[0].equals(MARK)
@@ -35,8 +47,17 @@ public class Parser {
         return words[0];
     }
 
-    /** Checks if request requires user-provided task details, task list number, or none,
-     * and extracts and returns accordingly from user input */
+    /**
+     * Parses user input to extract and return relevant task details according to user request.
+     *
+     * @param request User request.
+     * @param words Array of String of the user input, that has 2 indices. 1st index contains the first word
+     *              of the user input, 2nd index contains the remaining words of the user input.
+     * @param taskList Tasklist object to get task of user-specified task list number.
+     * @param ui Ui object to show relevant messages to user.
+     * @return Task object if request is 'todo', 'deadline', or 'event', or if task list number for 'delete',
+     *         'mark' or 'unmark' requests is valid, else return null.
+     * */
     public Task parseTask(String request, String[] words, TaskList taskList, Ui ui) {
         boolean noTaskDescrRequiredRequest = request.equals(LIST) || request.equals(BYE);
         if (noTaskDescrRequiredRequest) {
@@ -68,25 +89,31 @@ public class Parser {
             return new Task(words[1]);
         }
 
-
         return getTaskDetails(request, words[1]);
     }
 
-    /** Returns details of task depending on task type */
+    /**
+     * Extracts and returns task details from user input.
+     *
+     * @param request User request.
+     * @param words String of words of user input, excluding first word, that contains relevant task details.
+     * @return Task object with task description if object is of subclass ToDo, with additional deadline
+     * entry or timeframe entries if object is of subclass Deadline or Event respectively.
+     */
     private Task getTaskDetails(String request, String words) {
         String[] details = words.trim().split("/");
         String description = details[0].trim();
         switch (request) {
-        case "todo":
+        case TODO:
             return new ToDo(description);
-        case "deadline":
+        case DEADLINE:
             // Throw exception if user input for 'deadline' is missing a due time.
             if (details.length < 2) {
                 throw new ArrayIndexOutOfBoundsException();
             }
             String by = details[1].substring(("by".length())).trim();
             return new Deadline(description, by);
-        case "event":
+        case EVENT:
             // Throw exception if user input for 'event' is missing a due time frame.
             if (details.length < 3) {
                 throw new ArrayIndexOutOfBoundsException();
