@@ -9,6 +9,8 @@ Users are able to add 3 types of tasks:
 
 Other features are showing the task list and finding tasks by searching keywords.
 
+Ensure that Java 17 or above is installed in the computer.
+
 ## Features
 
 Parameters enclosed in square brackets e.g. `[parameter]` are to be provided by users.
