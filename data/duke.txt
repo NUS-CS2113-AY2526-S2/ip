@@ -1,0 +1,3 @@
+T | 0 | eat food
+D | 0 | hw | 8aug
+E | 0 | open house | 7th | 8th

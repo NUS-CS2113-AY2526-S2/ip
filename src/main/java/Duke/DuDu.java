@@ -1,47 +1,36 @@
 package Duke;
 
-import java.util.Scanner;
 import java.util.ArrayList;
 
 
 public class DuDu {
 
-    private static final int MAX_TASKS = 100;
-    private static final String LINE = "-------------------------------------------";
 
     public static void main(String[] args) {
 
-        System.out.println(LINE);
-        System.out.println("Hello! I'm Duke.DuDu");
-        System.out.println("What can I do for you?");
-        System.out.println(LINE);
 
-        Scanner scan = new Scanner(System.in);
-        ArrayList<Task>  tasks = new ArrayList<Task>();
+        Ui ui = new Ui();
 
-        Storage.load(tasks);
+        ui.showWelcome();
+
+        ArrayList<Task> loadedTasks = new ArrayList<>();
+        Storage.load(loadedTasks);
+        TaskList tasks = new TaskList(loadedTasks);
 
         while (true) {
             try {
-                String inData = scan.nextLine();
+                String inData = ui.readCommand();
 
                 // bye
                 if (inData.equalsIgnoreCase("bye")) {
-                    System.out.println("Bye. Hope to see you again soon!");
-                    System.out.println(LINE);
+                    ui.exitCommand();
+                    ui.showLine();
                     break;
                 }
 
                 // list
                 if (inData.equalsIgnoreCase("list")) {
-                    System.out.println(LINE);
-                    System.out.println("Here are the tasks in your list:");
-
-                    for (int i = 0; i < tasks.size(); i++) {
-                        System.out.println((i + 1) + "." + tasks.get(i));
-                    }
-
-                    System.out.println(LINE);
+                    ui.showTaskList(tasks.getTasks());
                     continue;
                 }
 
@@ -52,12 +41,11 @@ public class DuDu {
                         throw new DuDuException("Task number does not exist.");
                     }
                     tasks.get(index).setDone(true);
-                    Storage.save(tasks);
+                    Storage.save(tasks.getTasks());
 
-                    System.out.println(LINE);
-                    System.out.println("Nice! I've marked this task as done:");
-                    System.out.println("  " + tasks.get(index));
-                    System.out.println(LINE);
+                    ui.showLine();
+                    ui.showMark(tasks.get(index));
+                    ui.showLine();
                     continue;
                 }
 
@@ -68,12 +56,11 @@ public class DuDu {
                         throw new DuDuException("Task number does not exist.");
                     }
                     tasks.get(index).setDone(false);
-                    Storage.save(tasks);
+                    Storage.save(tasks.getTasks());
 
-                    System.out.println(LINE);
-                    System.out.println("OK, I've marked this task as not done yet:");
-                    System.out.println("  " + tasks.get(index));
-                    System.out.println(LINE);
+                    ui.showLine();
+                    ui.showUnmark(tasks.get(index));
+                    ui.showLine();
                     continue;
                 }
 
@@ -83,36 +70,26 @@ public class DuDu {
                     if (index < 0 || index >= tasks.size()) {
                         throw new DuDuException("Task number does not exist.");
                     }
-                    Task removedTask = tasks.remove(index);
-                    Storage.save(tasks);
-                    System.out.println(LINE);
-                    System.out.println("Noted. I've removed this task:");
-                    System.out.println("  " + removedTask);
-                    System.out.println("Now you have " + tasks.size() + " tasks in the list.");
-                    System.out.println(LINE);
+                    Task removedTask=tasks.get(index);
+                    tasks.delete(index);
+                    Storage.save(tasks.getTasks());
+                    ui.showLine();
+                    ui.showDeleteTask(removedTask, tasks.size());
+                    ui.showLine();
                     continue;
                 }
 
                 // add todo / deadline / event
-                System.out.println(LINE);
+                ui.showLine();
 
                 if (inData.startsWith("todo ")) {
-                    tasks.add(tasks.size(), new Todo(inData.substring(5)));
+                    tasks.add(Parser.parseTodo(inData));
 
                 } else if (inData.startsWith("deadline ")) {
-                    String[] parts = inData.substring(9).split(" /by ");
-                    if (parts.length < 2) {
-                        throw new DuDuException("Duke.Deadline must include /by.");
-                    }
-                    tasks.add(tasks.size(), new Deadline(parts[0], parts[1]));
+                    tasks.add(Parser.parseDeadline(inData));
 
                 } else if (inData.startsWith("event ")) {
-                    String[] parts = inData.substring(6).split(" /from | /to ");
-                    if (parts.length < 3) {
-                        throw new DuDuException("Duke.Event must include /from and /to.");
-                    }
-                    tasks.add(tasks.size(), new Event(parts[0], parts[1], parts[2]));
-
+                    tasks.add(Parser.parseEvent(inData));
 
                 } else {
                     if (inData.equalsIgnoreCase("todo") || inData.equalsIgnoreCase("deadline") || inData.equalsIgnoreCase("event")) {
@@ -124,25 +101,23 @@ public class DuDu {
                     }
                 }
 
-                System.out.println("Got it. I've added this task:");
-                System.out.println("  " + tasks.get(tasks.size() - 1));
-                System.out.println("Now you have " + tasks.size() + " tasks in the list.");
-                Storage.save(tasks);
-                System.out.println(LINE);
+                ui.showAddTask(tasks.get(tasks.size() - 1), tasks.size());
+                Storage.save(tasks.getTasks());
+                ui.showLine();
             }
 
             catch (DuDuException e) {
-                System.out.println(LINE);
-                System.out.println(e.getMessage());
-                System.out.println(LINE);
+                ui.showLine();
+                ui.showError(e.getMessage());
+                ui.showLine();
             }
             catch (NumberFormatException e) {
-                System.out.println(LINE);
-                System.out.println("Please enter a valid task number.");
-                System.out.println(LINE);
+                ui.showLine();
+                ui.showError("Please enter a valid task number.");
+                ui.showLine();
             }
         }
-        scan.close();
+        ui.close();
 
     }
 
