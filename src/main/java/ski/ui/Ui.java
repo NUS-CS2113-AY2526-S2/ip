@@ -27,6 +27,7 @@ public class Ui {
                     - 'deadline [task name] /by [date/time]'
                     - 'event [task name] /from [date/time] /to [date/time]'
             
+                    To find tasks using keyword/s, enter 'find [keyword(s)]'.
                     To show the current task list, enter 'list'.
                     To mark a task as done, enter 'mark [task list number]'.
                     To unmark a task, enter 'unmark [task list number]'.
