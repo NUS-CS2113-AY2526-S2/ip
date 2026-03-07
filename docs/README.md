@@ -1,30 +1,200 @@
-# Main.Atlas User Guide
+# 🌿 Atlas User Guide
 
-// Update the title above to match the actual product name
+![alt text](image.png)
 
-// Product screenshot goes here
+Atlas is a simple command-line task management chatbot designed to help you organize todos, deadlines, and events efficiently using the command-line interface.
 
-// Product intro goes here
+---
 
-## Adding deadlines
+## 🚀 Quick Start
 
-// Describe the action and its outcome.
+1. Ensure you have Java 17 installed.
+2. Download the latest `atlas.jar` from my Github release page.
+3. Run the jar: `java -jar atlas.jar`.
+4. Input commands.
 
-// Give examples of usage
 
-Example: `keyword (optional arguments)`
+## Features
 
-// A description of the expected outcome goes here
+---
+
+## Adding Tasks
+
+### Todo
+
+Adds a simple task.
+
+**Format:**
+
+todo <description>
+
+
+Example:`todo do homework`
 
 ```
-expected output
+Todo Added: [T][ ] homework
+You now have 4 tasks.
+
 ```
 
-## Feature ABC
 
-// Feature details
+---
+
+### Deadline
+
+Adds a task with a deadline.
+
+**Format:**
+
+deadline <description> /by <time>
 
 
-## Feature XYZ
+Example:`deadline rank up in Dota 2 /by Friday`
 
-// Feature details
+```
+Deadline Added: [D][ ] rank up in Dota 2 (by: Friday)
+You now have 5 tasks.
+```
+
+
+---
+
+### Event
+
+Adds a task with start and end times.
+
+**Format:**
+
+event <description> /from <start> /to <end>
+
+
+**Example:**
+
+event team meeting /from 2pm /to 4pm
+
+
+Example:`event team meeting /from 2pm /to 4pm`
+
+```
+Event Added: [E][ ] team meeting (from: 2pm to: 4pm)
+You now have 2 tasks.
+```
+
+
+---
+
+## Viewing Tasks
+
+Displays all tasks.
+
+**Format:**
+
+list
+
+
+Example: `list`
+
+```
+Here are your tasks:
+1. [E][ ] lesson (from: 1400 to: 1600)
+2. [T][ ] science homework
+3. [T][ ] eat homework
+4. [T][ ] homework
+5. [D][ ] rank up in Dota 2 (by: Friday)
+6. [E][ ] team meeting (from: 2pm to: 4pm)
+```
+---
+
+## Deleting Tasks
+
+Deletes a task using its index.
+
+**Format:**
+
+delete <index>
+
+
+Example: `delete 3`
+
+```
+Noted I've removed this task: [T][ ] eat homework
+You now have 5 tasks.
+```
+
+
+---
+
+## Marking Tasks
+
+Marks a task as completed.
+
+**Format:**
+
+mark <index>
+
+
+Example: `mark 2`
+
+```
+[T][x] homework has been marked!
+```
+---
+
+## Unmarking Tasks
+
+Unmarks a task:
+
+**Format:**
+
+unmark <index>
+
+Example: `unmark 2`
+```
+homework has been unmarked!
+One less flower in your garden...
+```
+
+---
+
+## Finding Tasks
+
+Searches for matching tasks.
+
+**Format:**
+
+find <keyword>
+
+
+Example: `find homework`
+
+```
+2. [T][ ] homework
+```
+
+
+---
+
+## Saving
+
+Atlas automatically saves your tasks after every command.
+
+---
+
+## Exiting
+
+**Format:**
+
+bye
+
+```
+Sad to see you leave. Goodbye!
+```
+
+
+---
+
+## Notes
+
+• Index numbers start from **1**  
+• Commands are case-sensitive  
+• Incorrect formats may produce errors  
