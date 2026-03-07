@@ -205,7 +205,7 @@ the hard disk.
 | Feature                       | Format, Examples                                                                                                                           |
 |-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
 | Adding todo                   | Format: `todo [task_description]`<br/>Example: `todo Do task 1`                                                                            |
-| Adding deadline               | Format: `deadline [task_description] /by [time]`<br/>Example: `deadline Do task 1 /by today noon`                                          |
+| Adding deadline               | Format: `deadline [task_description] /by [time]`<br/>Example: `deadline Do task 2 /by today noon`                                          |
 | Adding event                  | Format: `event [task_description] /from [start_time] /to [end_time]`<br/>Example: `event Event 1 /from today morning /to tomorrow morning` |
 | Showing task list             | Format: `list`                                                                                                                             |
 | Marking task                  | Format: `mark [number]`<br/>Example: `mark 1`                                                                                              |
