@@ -71,6 +71,19 @@ public class Ui {
                 + CLOSING);
     }
 
+    public void showFindRequestFailedMessage() {
+        System.out.println(OPENING + "No tasks matched." + CLOSING);
+    }
+
+    public void showFindRequestSuccessfulMessage(ArrayList<Task> matchingTasks) {
+        System.out.println(OPENING + "Here are the tasks that matched:");
+        for (int i = 0; i < matchingTasks.size(); i++) {
+            System.out.println((i + 1) + ". " + matchingTasks.get(i).toString());
+        }
+        System.out.println(LINE_DIVIDER + System.lineSeparator());
+    }
+
+
     public void showListRequestEmptyMessage() {
         System.out.println(OPENING + "Your list is empty." + CLOSING);
     }
@@ -106,8 +119,8 @@ public class Ui {
         System.out.println(OPENING + "Invalid request." + CLOSING);
     }
 
-    public void showMissingTaskOrDeadlineEventEntriesOrExceedingKeywordsMessage() {
-        System.out.println(OPENING + "Missing task, keyword, or deadline/event time entries."
+    public void showMissingTaskOrDeadlineEventEntriesMessage() {
+        System.out.println(OPENING + "Missing task or deadline/event time entries."
                 + CLOSING);
     }
 

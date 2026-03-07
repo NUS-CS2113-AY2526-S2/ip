@@ -4,6 +4,7 @@ import static ski.ui.Ski.BYE;
 import static ski.ui.Ski.DEADLINE;
 import static ski.ui.Ski.DELETE;
 import static ski.ui.Ski.EVENT;
+import static ski.ui.Ski.FIND;
 import static ski.ui.Ski.LIST;
 import static ski.ui.Ski.MARK;
 import static ski.ui.Ski.TODO;
@@ -25,9 +26,9 @@ public class Parser {
     /** Returns request word from user input */
     public String parseRequest(String[] words) {
         boolean notKnownRequest = !words[0].equals(TODO) && !words[0].equals(DEADLINE)
-                && !words[0].equals(EVENT) && !words[0].equals(DELETE)
-                && !words[0].equals(MARK) && !words[0].equals(UNMARK)
-                && !words[0].equals(LIST) && !words[0].equals(BYE);
+                && !words[0].equals(EVENT) && !words[0].equals(DELETE) && !words[0].equals(MARK)
+                && !words[0].equals(UNMARK) && !words[0].equals(FIND) && !words[0].equals(LIST)
+                && !words[0].equals(BYE);
         if (notKnownRequest) {
             throw new IllegalArgumentException();
         }
@@ -62,6 +63,11 @@ public class Parser {
         if (words.length < 2) {
             throw new ArrayIndexOutOfBoundsException();
         }
+
+        if (request.equals(FIND)) {
+            return new Task(words[1]);
+        }
+
 
         return getTaskDetails(request, words[1]);
     }

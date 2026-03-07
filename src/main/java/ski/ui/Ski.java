@@ -27,6 +27,7 @@ public class Ski {
     public static final String DELETE = "delete";
     public static final String MARK = "mark";
     public static final String UNMARK = "unmark";
+    public static final String FIND = "find";
     public static final String LIST = "list";
     public static final String BYE = "bye";
     
@@ -111,7 +112,7 @@ public class Ski {
             try {
                 task = parser.parseTask(request, words, taskList, ui);
             } catch (ArrayIndexOutOfBoundsException e) {
-                ui.showMissingTaskOrDeadlineEventEntriesOrExceedingKeywordsMessage();
+                ui.showMissingTaskOrDeadlineEventEntriesMessage();
                 continue;
             }
 
@@ -153,6 +154,12 @@ public class Ski {
                     ui.showWriteToFileErrorMessage(tempFile, e);
                 }
                 break;
+
+            case FIND:
+                String keyword = task.getDescription();
+                taskList.findTask(keyword, ui);
+                break;
+
 
             case LIST:
                 taskList.showList(ui);
