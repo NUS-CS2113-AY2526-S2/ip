@@ -4,7 +4,7 @@ import Exception.AtlasException;
 
 import Datatype.Task;
 
-import static Dialogue.Response.printCurrentList;
+import static Dialogue.ui.printCurrentList;
 
 public class Parse {
 
