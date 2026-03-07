@@ -49,7 +49,7 @@ public class Task {
             return false;
         }
 
-        return Objects.equals(this.description, other.description) && this.isDone == other.isDone;
+        return Objects.equals(this.description, other.description);
     }
 
     @Override
