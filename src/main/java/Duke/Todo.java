@@ -1,5 +1,7 @@
 package Duke;
-
+/**
+ * Represents a task that must be completed.
+ */
 public class Todo extends Task {
 
     public Todo(String description) {
