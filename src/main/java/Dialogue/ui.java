@@ -13,7 +13,8 @@ public class ui {
         System.out.println("Hello! I'm\n" + logo);
         System.out.println("What can I do for you? \n"
                 + "Main Commands: \n"
-                + "todo <activity>, deadline <activity> /by <date>, event <activity> /from <start> /to <end>");
+                + "todo <activity>, deadline <activity> /by <date>, event <activity> /from <start> /to <end> \n"
+                + "Input help for more commands!");
     }
     public static void printLinebreak(){
         System.out.println(linebreak);

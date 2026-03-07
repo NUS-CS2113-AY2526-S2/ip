@@ -8,12 +8,24 @@ import Datatype.Events;
 import Datatype.Task;
 import Datatype.Todo;
 
+/**
+ * Handles loading and saving task data from and to a local file.
+ * Ensures persistence of tasks between program runs.
+ */
+
 public class Storage {
     File dFile = new File("data/datafile.txt");
 
 
     public Storage(){
     }
+
+    /**
+     * Loads saved task data from file into the given task list.
+     * Creates the data file if it does not exist.
+     *
+     * @param tasklist TaskList object to populate with stored tasks, tasklist object taken from parse.
+     */
 
     public void loadData(TaskList tasklist) {
         try {
@@ -58,6 +70,13 @@ public class Storage {
             System.out.println("Error loading saved data.");
         }
     }
+
+    /**
+     * Saves all tasks from the given task list into the data file. Saves every loop, regardless
+     * of list has been edited.
+     *
+     * @param tasklist TaskList containing tasks to be saved.
+     */
 
     public void saveData(TaskList tasklist) {
         try {

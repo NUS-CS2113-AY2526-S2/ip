@@ -1,5 +1,10 @@
 package Process;
 
+/**
+ * Parses user input and executes the corresponding command on the task list.
+ * Supports commands such as todo, event, deadline, delete, list, find, mark, and unmark.
+ */
+
 import Exception.AtlasException;
 
 import Datatype.Task;
@@ -7,6 +12,15 @@ import Datatype.Task;
 import static Dialogue.ui.printCurrentList;
 
 public class Parse {
+
+    /**
+     * Parses a user input string and performs the corresponding action on the task list. Catches error
+     * in user input here. Such as unknown commands or insufficient information given after a command.
+     *
+     * @param input Raw user input string with the cmd filtered out alr.
+     * @param list  TaskList object containing all current tasks shared throughout.
+     * @throws AtlasException If command format is invalid.
+     */
 
     public static void parseInput (String input, TaskList list) throws AtlasException {
         String[] parts;
@@ -52,6 +66,9 @@ public class Parse {
             break;
         case "unmark":
             list.unmark(Integer.parseInt(args));
+            break;
+        case "help":
+            TaskList.printHelp();
             break;
         default:
             System.out.println("Sorry I do not have that command, please try another.");
