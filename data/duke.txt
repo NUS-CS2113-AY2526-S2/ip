@@ -1,3 +1,5 @@
 T | 0 | eat food
-D | 0 | hw | 8aug
-E | 0 | open house | 7th | 8th
+T | 0 | haha
+T | 0 | test
+D | 0 | hw | 9th
+E | 1 | open house | now | tom

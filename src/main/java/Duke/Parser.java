@@ -3,7 +3,7 @@ package Duke;
 public class Parser {
 
     public static Task parseTodo(String input) {
-        return new Todo(input.substring(5));
+        return new Todo(input.substring(5).trim());
     }
 
     public static Task parseDeadline(String input) {

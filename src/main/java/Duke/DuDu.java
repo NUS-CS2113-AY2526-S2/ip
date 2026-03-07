@@ -19,7 +19,7 @@ public class DuDu {
 
         while (true) {
             try {
-                String inData = ui.readCommand();
+                String inData = ui.readCommand().trim();
 
                 // bye
                 if (inData.equalsIgnoreCase("bye")) {
@@ -33,6 +33,18 @@ public class DuDu {
                     ui.showTaskList(tasks.getTasks());
                     continue;
                 }
+
+                if (inData.toLowerCase().startsWith("find")) {
+                    String remainder = inData.substring(4).trim();
+                    if (remainder.isEmpty()) {
+                        throw new DuDuException("Please provide a keyword to search for.");
+                    }
+                    ArrayList<Task> matches = tasks.find(remainder);
+                    ui.showFindResults(matches);
+                    continue;
+                }
+
+
 
                 // mark
                 if (inData.startsWith("mark ")) {

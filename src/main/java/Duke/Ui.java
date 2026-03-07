@@ -71,4 +71,19 @@ public class Ui {
         System.out.println(message);
     }
 
+    public void showFindResults(ArrayList<Task> matches) {
+        showLine();
+        System.out.println("Here are the matching tasks in your list:");
+
+        if (matches.isEmpty()) {
+            System.out.println("No matching tasks found.");
+        } else {
+            for (int i = 0; i < matches.size(); i++) {
+                System.out.println((i + 1) + "." + matches.get(i));
+            }
+        }
+
+        showLine();
+    }
+
 }
