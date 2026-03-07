@@ -30,4 +30,12 @@ delete 2
 list
 delete 2
 list
+todo read book
+deadline book things /by then
+event bookplace /from now /to then
+find
+find non-existent
+find task
+find book
+find more than 1 keyword
 bye

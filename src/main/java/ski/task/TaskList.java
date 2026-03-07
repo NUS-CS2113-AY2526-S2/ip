@@ -54,6 +54,23 @@ public class TaskList {
         ui.showChangeTaskStatusRequestSuccessfulMessage(listNum, task, status);
     }
 
+    public void findTask(String keyword, Ui ui) {
+        ArrayList<Task> matchingTasks = new ArrayList<>();
+
+        for (Task task : tasks) {
+            if (task.getDescription().contains(keyword)) {
+                matchingTasks.add(task);
+            }
+        }
+
+        if (matchingTasks.isEmpty()) {
+            ui.showFindRequestFailedMessage();
+        } else {
+            ui.showFindRequestSuccessfulMessage(matchingTasks);
+        }
+    }
+
+
     /** Prints current list of tasks */
     public void showList(Ui ui) {
         if (tasks.isEmpty()) {
