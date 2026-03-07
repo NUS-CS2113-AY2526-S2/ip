@@ -26,10 +26,10 @@ Adds a simple task.
 
 **Format:**
 
-todo <description>
+`todo <description>`
 
 
-Example:`todo do homework`
+**Example:**`todo do homework`
 
 ```
 Todo Added: [T][ ] homework
@@ -46,10 +46,10 @@ Adds a task with a deadline.
 
 **Format:**
 
-deadline <description> /by <time>
+`deadline <description> /by <time>`
 
 
-Example:`deadline rank up in Dota 2 /by Friday`
+**Example:**`deadline rank up in Dota 2 /by Friday`
 
 ```
 Deadline Added: [D][ ] rank up in Dota 2 (by: Friday)
@@ -65,15 +65,9 @@ Adds a task with start and end times.
 
 **Format:**
 
-event <description> /from <start> /to <end>
+`event <description> /from <start> /to <end>`
 
-
-**Example:**
-
-event team meeting /from 2pm /to 4pm
-
-
-Example:`event team meeting /from 2pm /to 4pm`
+**Example:**`event team meeting /from 2pm /to 4pm`
 
 ```
 Event Added: [E][ ] team meeting (from: 2pm to: 4pm)
@@ -89,10 +83,10 @@ Displays all tasks.
 
 **Format:**
 
-list
+`list`
 
 
-Example: `list`
+**Example:** `list`
 
 ```
 Here are your tasks:
@@ -111,10 +105,10 @@ Deletes a task using its index.
 
 **Format:**
 
-delete <index>
+`delete <index>`
 
 
-Example: `delete 3`
+**Example:** `delete 3`
 
 ```
 Noted I've removed this task: [T][ ] eat homework
@@ -130,10 +124,10 @@ Marks a task as completed.
 
 **Format:**
 
-mark <index>
+`mark <index>`
 
 
-Example: `mark 2`
+**Example:** `mark 2`
 
 ```
 [T][x] homework has been marked!
@@ -146,9 +140,9 @@ Unmarks a task:
 
 **Format:**
 
-unmark <index>
+`unmark <index>`
 
-Example: `unmark 2`
+**Example:** `unmark 2`
 ```
 homework has been unmarked!
 One less flower in your garden...
@@ -162,10 +156,10 @@ Searches for matching tasks.
 
 **Format:**
 
-find <keyword>
+`find <keyword>`
 
 
-Example: `find homework`
+**Example:**`find homework`
 
 ```
 2. [T][ ] homework
@@ -184,7 +178,9 @@ Atlas automatically saves your tasks after every command.
 
 **Format:**
 
-bye
+`bye`
+
+**Example:**`bye`
 
 ```
 Sad to see you leave. Goodbye!
