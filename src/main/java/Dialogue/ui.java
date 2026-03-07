@@ -1,9 +1,8 @@
 package Dialogue;
 
-import Datatype.Task;
 import Process.TaskList;
 
-public class Response {
+public class ui {
     private static final String linebreak = "◆ ───────────────────────────── ◆";
     public static void printIntroduction(){
         String logo =

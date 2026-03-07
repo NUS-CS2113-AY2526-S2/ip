@@ -1,15 +1,13 @@
 package Main;
 
 import java.util.Scanner;
-import java.util.*;
-import java.io.*;
 
 import Exception.AtlasException;
 import Process.Storage;
 import Process.Parse;
 import Process.TaskList;
 
-import Dialogue.Response;
+import Dialogue.ui;
 
 
 public class Atlas {
@@ -21,17 +19,17 @@ public class Atlas {
 
         storage.loadData(tasklist);
 
-        Response.printIntroduction();
+        ui.printIntroduction();
 
         while(true){
                String input = sc.nextLine();
                if (input.equals("bye")){
-                   Response.printExit();
+                   ui.printExit();
                    break;
                 }
                Parse.parseInput(input,tasklist);
                storage.saveData(tasklist);
-               Response.printLinebreak();
+               ui.printLinebreak();
             }
 
         sc.close();
