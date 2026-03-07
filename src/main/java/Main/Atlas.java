@@ -9,6 +9,12 @@ import Process.TaskList;
 
 import Dialogue.ui;
 
+/**
+ * Entry point of the Atlas application.
+ * Initializes required components like main tasklist, loads stored tasks,
+ * and handles the main command loop for user interaction.
+ */
+
 
 public class Atlas {
 
