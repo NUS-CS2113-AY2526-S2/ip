@@ -1,0 +1,11 @@
+todo wake up
+deadline do cs2113 /by friday
+hello
+event go party /from sunday 10am /to sunday 10pm
+list
+unmark 5
+mark wew
+unmark
+mark 2
+list
+bye
