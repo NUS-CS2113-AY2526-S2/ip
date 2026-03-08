@@ -2,9 +2,9 @@
 
 Ski is a command-line application used to manage tasks for users.
 Users can add and delete tasks to a list, and mark and unmark tasks as done. 
-Users are able to add 3 types of tasks: 
+Users are able to add 3 types of tasks:
 - todos, 
-- deadlines, and 
+- deadlines, and
 - events.
 
 Other features are showing the task list and finding tasks by searching keywords.
@@ -17,9 +17,10 @@ Parameters enclosed in square brackets e.g. `[parameter]` are to be provided by 
 
 ### Adding todos
 
-Adds a task of type todo to the task list.
+Adds a task of type todo to the task list. Users need to indicate a description of
+the todo.
 
-Format: `todo [task_desscription]`
+Format: `todo [task desscription]`
 
 Example: `todo Do task 1`
 
@@ -34,7 +35,7 @@ Example: `todo Do task 1`
 Adds a task of type deadline to the task list. Users need to indicate a description of the 
 deadline and the time entry.
 
-Format: `deadline [task_description] /by [time]`
+Format: `deadline [task description] /by [time]`
 
 Example: `deadline Do task 2 /by today noon`
 
@@ -49,7 +50,7 @@ Example: `deadline Do task 2 /by today noon`
 Adds a task of type event to the task list. Users need to indicate a description of the 
 event and the start and end time entries.
 
-Format: `event [task_description] /from [start_time] /to [end_time]`
+Format: `event [task description] /from [start time] /to [end time]`
 
 Example: `event Event 1 /from today morning /to tomorrow morning`
 
@@ -80,7 +81,7 @@ Here is the list of things:
 Users to indicate a task list number. Marks the task done in the list corresponding
 to the number given. 
 
-Format: `mark [number]`
+Format: `mark [list number]`
 
 Example: `mark 1`
 
@@ -106,7 +107,7 @@ Here is the list of things:
 Users to indicate a task list number. Marks the task done in the list corresponding
 to the number given.
 
-Format: `unmark [number]`
+Format: `unmark [list number]`
 
 Example: `unmark 1`
 ```
@@ -129,7 +130,7 @@ Here is the list of things:
 ### Finding tasks by searching keywords
 
 Searches the current task list for any task whose description contains the keywords
-given by the user. User can enter any number of keywords.
+given by the user. User can enter one or more keywords.
 
 Format: `find [kerword(s)]`
 
@@ -158,7 +159,7 @@ Here are the tasks that matched:
 Users to indicate a task list number. Deletes the task from the list corresponding
 to the number given.
 
-Format: `delete [number]`
+Format: `delete [list number]`
 
 Example: `delete 3`
 
@@ -204,12 +205,12 @@ the hard disk.
 
 | Feature                       | Format, Examples                                                                                                                           |
 |-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| Adding todo                   | Format: `todo [task_description]`<br/>Example: `todo Do task 1`                                                                            |
-| Adding deadline               | Format: `deadline [task_description] /by [time]`<br/>Example: `deadline Do task 2 /by today noon`                                          |
-| Adding event                  | Format: `event [task_description] /from [start_time] /to [end_time]`<br/>Example: `event Event 1 /from today morning /to tomorrow morning` |
+| Adding todo                   | Format: `todo [task description]`<br/>Example: `todo Do task 1`                                                                            |
+| Adding deadline               | Format: `deadline [task description] /by [time]`<br/>Example: `deadline Do task 2 /by today noon`                                          |
+| Adding event                  | Format: `event [task description] /from [start time] /to [end time]`<br/>Example: `event Event 1 /from today morning /to tomorrow morning` |
 | Showing task list             | Format: `list`                                                                                                                             |
-| Marking task                  | Format: `mark [number]`<br/>Example: `mark 1`                                                                                              |
-| Unmarking task                | Format: `unmark [number]`<br/>Example: `unmark 1`                                                                                          |
+| Marking task                  | Format: `mark [list number]`<br/>Example: `mark 1`                                                                                         |
+| Unmarking task                | Format: `unmark [list number]`<br/>Example: `unmark 1`                                                                                     |
 | Finding task using keyword(s) | Format: `find [keyword(s)]`<br/>Example: `find task`                                                                                       |
-| Deleting task                 | Format: `delete [number]`<br/>Example: `delete 3`                                                                                          |
+| Deleting task                 | Format: `delete [list number]`<br/>Example: `delete 3`                                                                                     |
 | Exiting program               | Format: `bye`                                                                                                                              |

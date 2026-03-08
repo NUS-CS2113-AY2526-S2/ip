@@ -23,9 +23,9 @@ public class Ui {
             Welcome. What would you like to do today?
             
                     To add a new todo, deadline  or event, enter:
-                    - 'todo [task name]'
-                    - 'deadline [task name] /by [date/time]'
-                    - 'event [task name] /from [date/time] /to [date/time]'
+                    - 'todo [task_description]'
+                    - 'deadline [task_description] /by [date/time]'
+                    - 'event [task_description] /from [date/time] /to [date/time]'
             
                     To find tasks using keyword/s, enter 'find [keyword(s)]'.
                     To show the current task list, enter 'list'.
