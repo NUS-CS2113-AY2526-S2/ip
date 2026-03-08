@@ -23,15 +23,15 @@ public class Ui {
             Welcome. What would you like to do today?
             
                     To add a new todo, deadline  or event, enter:
-                    - 'todo [task_description]'
-                    - 'deadline [task_description] /by [date/time]'
-                    - 'event [task_description] /from [date/time] /to [date/time]'
+                    - 'todo [task description]'
+                    - 'deadline [task description] /by [time]'
+                    - 'event [task description] /from [start time] /to [end time]'
             
                     To find tasks using keyword/s, enter 'find [keyword(s)]'.
                     To show the current task list, enter 'list'.
-                    To mark a task as done, enter 'mark [task list number]'.
-                    To unmark a task, enter 'unmark [task list number]'.
-                    To delete a task, enter 'delete [task list number]'.
+                    To mark a task as done, enter 'mark [list number]'.
+                    To unmark a task, enter 'unmark [list number]'.
+                    To delete a task, enter 'delete [list number]'.
                     Enter 'bye' to leave.
             """;
 
