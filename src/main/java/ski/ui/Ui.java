@@ -9,7 +9,8 @@ import ski.task.Task;
  * Represents an object that handles showing relevant messages to user.
  * */
 public class Ui {
-    private static final String LINE_DIVIDER = "-----------------------------------------------------------------------";
+    private static final String LINE_DIVIDER = "---------------------------------------" +
+            "-------------------------------------------------------------------------";
     private static final String OPENING = LINE_DIVIDER + System.lineSeparator();
     private static final String CLOSING = System.lineSeparator() + LINE_DIVIDER + System.lineSeparator();
     private static final String LOGO = """
@@ -49,6 +50,81 @@ public class Ui {
         System.out.println(OPENING + "Greetings from");
         System.out.println(LOGO);
         System.out.println(GREETINGS);
+    }
+
+    /**
+     * Alerts users if either 'data' directory, 'temp' directory, or list.txt in 'data' directory is missing from the
+     * same directory that the application is running in, and gives users the option to choose to let the program
+     * create them and proceed, or create them manually.
+     *
+     * @param isDataDirectoryExist True if 'data' directory exists, false otherwise.
+     * @param isTempDirectoryExist True if 'data' directory exists, false otherwise.
+     * @param isListFileExist True if 'data' directory exists, false otherwise.
+     * @param mainFilepath Path of main file.
+     * @param tempFilePath Path of temp file.
+     * @param storage Storage object to get path of parent directories of files.
+     */
+    public void showRequiredDirectoriesAndFilesDoNotExistMessage(boolean isDataDirectoryExist,
+                                                                 boolean isTempDirectoryExist,
+                                                                 boolean isListFileExist,
+                                                                 String mainFilepath, String tempFilePath,
+                                                                 Storage storage) {
+        System.out.println(OPENING);
+        System.out.println("The following required directory/ies and/or file that are not found in "
+                + "the same directory this application is"
+                + System.lineSeparator()
+                + "running in are highlighted as 'Missing' below:"
+                + System.lineSeparator() + System.lineSeparator()
+                + "Directory " + storage.getParentPath(mainFilepath) + (isDataDirectoryExist ? " - Found" : " - Missing")
+                + System.lineSeparator()
+                + "Directory " + storage.getParentPath(tempFilePath) + (isTempDirectoryExist ? " - Found" : " - Missing")
+                + System.lineSeparator()
+                + "File " + mainFilepath + (isListFileExist ? " - Found" : " - Missing")
+                + System.lineSeparator() + System.lineSeparator()
+                + "These are used by the application to store and save your task list."
+                + System.lineSeparator());
+        System.out.println(
+                "Would you like the program to create the missing directory/ies and/or file, or create them manually?"
+                + " (yes/no)?"
+                + System.lineSeparator()
+                + "If 'yes' is entered, the program will create the missing requirements and proceed."
+                + System.lineSeparator()
+                + "If 'no' is entered, the program will exit for you to manually create them. Please restart the"
+                + System.lineSeparator()
+                + "application only after creating the missing directory/ies and/or .txt file named 'list' "
+                + "in the 'data' directory." + CLOSING);
+    }
+
+    /**
+     * Shows user message that program will create the missing directory/ies and/or files if user choose to let
+     * the program create them.
+     *
+     * @param mainFilepath Path of main file
+     * @param tempFilePath Path of temp file
+     * @param storage Storage object to get path of parent directories of files.
+     */
+    public void showYesOptionSelectedMessage(String mainFilepath, String tempFilePath, Storage storage) {
+        System.out.println(System.lineSeparator() + "Proceeding with creating the directory"
+                + storage.getParentPath(mainFilepath) + ", the .txt file " + mainFilepath
+                + ", and the directory " + storage.getParentPath(tempFilePath) + "..."
+                + System.lineSeparator());
+    }
+
+    /**
+     * Shows user message that program is exiting if user choose to create the missing directory/ies and/or files
+     * manually.
+     */
+    public void showNoOptionSelectedMessage() {
+        System.out.println(OPENING + "Exiting the program..." + CLOSING);
+    }
+
+    /**
+     * Shows user message if user inputs an invalid option in the choice of creating missing directory/ies and/or
+     * files manually.
+     */
+    public void showSelectOptionMessage() {
+        System.out.println(OPENING + "Continue with the program creating the above missing directory/ies "
+                + "and/or file? (yes/no)?" + CLOSING);
     }
 
     /**
@@ -219,7 +295,7 @@ public class Ui {
      * @param filePath Path of file that exists.
      * */
     public void showFileAlreadyExistsMessage(String filePath) {
-        System.out.println(filePath + " exists. Proceeding...");
+        System.out.println(filePath + " exists. Proceeding..." + CLOSING);
     }
 
     /**

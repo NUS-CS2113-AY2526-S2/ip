@@ -27,10 +27,6 @@ public class TaskList {
         return tasks;
     }
 
-    public void setTasks(ArrayList<Task> tasks) {
-        this.tasks = tasks;
-    }
-
     /**
      * Checks if task is already in list, else adds task to current list.
      *

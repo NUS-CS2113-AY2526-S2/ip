@@ -25,6 +25,8 @@ public class Ski {
     private Storage storage;
     private Parser parser;
     private TaskList taskList;
+    private static final String YES = "yes";
+    private static final String NO = "no";
     public static final String TODO = "todo";
     public static final String DEADLINE = "deadline";
     public static final String EVENT = "event";
@@ -56,42 +58,85 @@ public class Ski {
      * @throws IOException If file operations fail.
      */
     public void run() throws IOException {
-        String input;
-        Scanner in = new Scanner(System.in);
-
         ui.showGreetingsMessage();
 
         String listFile = "./data/list.txt";
-        try {
-            storage.createDirectoryIfNotExists(listFile);
-        } catch (IOException e) {
-            ui.showFailedToCreateDirectoriesMessage(listFile, e);
-            return;
-        }
-
-        try {
-            storage.createFileIfNotExists(listFile);
-        } catch (FileAlreadyExistsException e) {
-            ui.showFileAlreadyExistsMessage(listFile);
-        } catch (IOException e) {
-            ui.showFailedToCreateFileMessage(listFile, storage);
-            return;
-        }
-
         String tempFile = "./temp/temp.txt";
-        try {
-            storage.createDirectoryIfNotExists(tempFile);
-        } catch (IOException e) {
-            ui.showFailedToCreateDirectoriesMessage(tempFile, e);
-            return;
+
+        boolean isDataDirectoryExist = storage.checkIfDirectoryExists(listFile);
+        boolean isTempDirectoryExist = storage.checkIfDirectoryExists(tempFile);
+        boolean isListFileExist = storage.checkIfFileExists(listFile);
+
+        boolean isAnyDirectoryOrFileNotFound = !isDataDirectoryExist || !isTempDirectoryExist || !isListFileExist;
+
+        boolean isOptionSelected = false;
+        boolean isNoSelected = false;
+
+        if (isAnyDirectoryOrFileNotFound) {
+
+            ui.showRequiredDirectoriesAndFilesDoNotExistMessage(isDataDirectoryExist, isTempDirectoryExist,
+                    isListFileExist, listFile, tempFile, storage);
+
+            while (!isOptionSelected) {
+                String choice;
+                Scanner in = new Scanner(System.in);
+                choice = in.nextLine();
+
+                switch (choice) {
+                case YES:
+
+                    ui.showYesOptionSelectedMessage(listFile, tempFile, storage);
+
+                    try {
+                        storage.createDirectoryIfNotExists(listFile);
+                    } catch (IOException e) {
+                        ui.showFailedToCreateDirectoriesMessage(listFile, e);
+                        return;
+                    }
+
+                    try {
+                        storage.createFileIfNotExists(listFile);
+                    } catch (FileAlreadyExistsException e) {
+                        ui.showFileAlreadyExistsMessage(listFile);
+                    } catch (IOException e) {
+                        ui.showFailedToCreateFileMessage(listFile, storage);
+                        return;
+                    }
+
+                    try {
+                        storage.createDirectoryIfNotExists(tempFile);
+                    } catch (IOException e) {
+                        ui.showFailedToCreateDirectoriesMessage(tempFile, e);
+                        return;
+                    }
+
+                    try {
+                        storage.createFileIfNotExists(tempFile);
+                    } catch (FileAlreadyExistsException e) {
+                        ui.showFileAlreadyExistsMessage(tempFile);
+                    } catch (IOException e) {
+                        ui.showFailedToCreateFileMessage(tempFile, storage);
+                        return;
+                    }
+
+                    isOptionSelected = true;
+                    break;
+
+                case NO:
+
+                    ui.showNoOptionSelectedMessage();
+                    isNoSelected = true;
+                    isOptionSelected = true;
+                    break;
+
+                default:
+                    ui.showSelectOptionMessage();
+                    break;
+                }
+            }
         }
 
-        try {
-            storage.createFileIfNotExists(tempFile);
-        } catch (FileAlreadyExistsException e) {
-            ui.showFileAlreadyExistsMessage(tempFile);
-        } catch (IOException e) {
-            ui.showFailedToCreateFileMessage(tempFile, storage);
+        if (isNoSelected) {
             return;
         }
 
@@ -109,7 +154,11 @@ public class Ski {
             return;
         }
 
+        String input;
+        Scanner in = new Scanner(System.in);
+
         boolean isByeRequest = false;
+
         while (!isByeRequest) {
 
             input = in.nextLine();

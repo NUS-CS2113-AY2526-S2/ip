@@ -37,6 +37,34 @@ public class Storage {
     }
 
     /**
+     * Checks if directory/ies of file exists.
+     *
+     * @param filePath Path of file
+     * @return True if directory/ies exists, false otherwise.
+     */
+    public boolean checkIfDirectoryExists(String filePath) {
+        Path parentDir = getParentPath(filePath);
+        if (parentDir != null) {
+            boolean parentDirExists = Files.exists(parentDir);
+            if (!parentDirExists) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Checks is file exists.
+     *
+     * @param filePath Path of file.
+     * @return True if file exists, false otherwise.
+     */
+    public boolean checkIfFileExists(String filePath) {
+        Path pathList = Paths.get(filePath);
+        return Files.exists(pathList);
+    }
+
+    /**
      * Creates parent directory/ies of file if non-existent.
      *
      * @param filePath Path of file for which parent directory/ies are to be created.
