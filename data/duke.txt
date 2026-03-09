@@ -1,0 +1,5 @@
+T | 0 | eat food
+T | 0 | haha
+T | 0 | test
+D | 0 | hw | 9th
+E | 1 | open house | now | tom
