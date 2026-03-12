@@ -1,7 +1,13 @@
+# Ignore all compiled Java files
+*.class
+
 # IDEA files
 /.idea/
 /out/
 /*.iml
+
+# Data directory
+data/
 
 # Gradle build files
 /.gradle/
