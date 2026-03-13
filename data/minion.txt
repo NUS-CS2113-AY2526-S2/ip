@@ -1,0 +1,3 @@
+T | 0 | read book
+D | 1 | read textbook | 22:00 | null | 22:00 | null
+E | 0 | play soccer | 2026-03-06 18:00 | 2026-03-06 20:00 | null | null | 2026-03-06T18:00 | null | null | 2026-03-06T20:00
