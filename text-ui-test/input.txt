@@ -1,0 +1,32 @@
+nic
+help
+todo borrow book
+todo buy milk
+list
+mark 1
+mark 1
+unmark 3
+unmark 1
+unmark 1
+mark lol
+unmark lol
+mark 12344i6
+deadline
+deadline /by tomorrow
+deadline  /by tomorrow
+deadline return book
+deadline return book /by
+deadline return book /by tomorrow
+event
+event /from 2pm /to 3pm
+event meeting /to 3pm
+event meeting /from 2pm
+event meeting /to 3pm /from 2pm
+event meeting /from 2pm /to 3pm
+asdf
+list
+delete 1
+delete abc
+delete 123abc
+list
+bye
