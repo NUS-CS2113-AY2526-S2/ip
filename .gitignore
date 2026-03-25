@@ -1,3 +1,9 @@
+# Class files
+*.class
+
+# Data file
+/data
+
 # IDEA files
 /.idea/
 /out/
