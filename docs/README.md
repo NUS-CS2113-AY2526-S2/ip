@@ -1,30 +1,44 @@
-# Duke User Guide
+# Happy User Guide
 
-// Update the title above to match the actual product name
+![Happy Logo](happylogo.png)
 
-// Product screenshot goes here
+Happy is an interactive chatbot that enables you to keep track of different types of tasks! Here are the commands you
+can give to Happy and some of the features that Happy has!
 
-// Product intro goes here
+## Adding Tasks
+### Add ToDo Task
 
-## Adding deadlines
+To add a ToDo task, type **"todo"** and the task.
 
-// Describe the action and its outcome.
+### Add Deadline Task
 
-// Give examples of usage
+To add a Deadline task, type **"deadline""** followed by the task description and **"by"** for deadline.
 
-Example: `keyword (optional arguments)`
+### Add Event Task
 
-// A description of the expected outcome goes here
+To add an Event task, type **"event"** followed by the task, **"from"** the start duration, **"to"** the end duration.
 
-```
-expected output
-```
+## List Tasks
 
-## Feature ABC
+To list all current tasks, type "list".
 
-// Feature details
+## Deleting Tasks
 
+To delete a task, type **"delete"** and the index of the task(eg "delete 1").
 
-## Feature XYZ
+## Marking or Unmarking Tasks
 
-// Feature details
+To mark or unmark task, type **"mark"** or **"unmark"** respectively, followed by the index of the task.
+
+## Finding Tasks
+
+To find a task with a keyword, type **"find"** and the keyword to list out all the tasks then contain the keyword.
+
+## Exit Happy
+
+To exit _Happy_, type **"bye"**.
+
+### Date Format Feature
+
+Any dates in the format **YYYY-MM-DD** will be automatically detected and converted to (Month Date Year). 
+(eg 2026-05-01 → May 1 2026)
