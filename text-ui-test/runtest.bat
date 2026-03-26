@@ -1,5 +1,5 @@
 @ECHO OFF
-
+REM This commit combines Level-4 and A-TextUITesting because I accidentally committed them together. The purpose of this commit is only to distinguish these two increments for clarity.
 REM create bin directory if it doesn't exist
 if not exist ..\bin mkdir ..\bin
 
@@ -15,7 +15,7 @@ IF ERRORLEVEL 1 (
 REM no error here, errorlevel == 0
 
 REM run the program, feed commands from input.txt file and redirect the output to the ACTUAL.TXT
-java -classpath ..\bin Duke < input.txt > ACTUAL.TXT
+java -classpath ..\bin treebuddy.TreeBuddy < input.txt > ACTUAL.TXT
 
 REM compare the output to the expected output
 FC ACTUAL.TXT EXPECTED.TXT
