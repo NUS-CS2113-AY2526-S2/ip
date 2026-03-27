@@ -1,6 +1,8 @@
 package Process;
 
-import java.util.*;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Objects;
 
 import Datatype.Deadline;
 import Datatype.Events;
@@ -65,7 +67,7 @@ public class TaskList {
      * @param input Raw input string containing deadline details.
      */
 
-    public void addDeadline(String input) throws AtlasException{
+    public void addDeadline(String input) throws AtlasException {
         String[] deadlines = input.split("/");
         if (deadlines.length != 2){
             throw new AtlasException("Please follow the deadline format: <desc> /by <by>");
@@ -84,7 +86,7 @@ public class TaskList {
      * @param index One-based index of the task to delete.
      */
 
-    public void deleteTask(Integer index){
+    public void deleteTask(Integer index) {
         System.out.println("Noted I've removed this task: " + list.get(index - 1));
         list.remove(index - 1);
     }
@@ -95,7 +97,7 @@ public class TaskList {
      * @param input Description to search for.
      */
 
-    public void findTask(String input){
+    public void findTask(String input) {
         int count = 0;
         for (Task task : list){
             count += 1;
@@ -111,7 +113,7 @@ public class TaskList {
      * @return List of tasks.
      */
 
-    public List<Task> getList(){
+    public List<Task> getList() {
         return list;
     }
     /**
@@ -119,7 +121,7 @@ public class TaskList {
      *
      * @param index Index of the task.
      */
-    public void mark(Integer index){
+    public void mark(Integer index) {
         list.get(index-1).markAsDone();
     }
     /**
@@ -127,7 +129,7 @@ public class TaskList {
      *
      * @param index Index of the task.
      */
-    public void unmark(Integer index){
+    public void unmark(Integer index) {
         list.get(index-1).unmarkAsDone();
     }
 

@@ -22,7 +22,7 @@ public class Parse {
      * @throws AtlasException If command format is invalid.
      */
 
-    public static void parseInput (String input, TaskList list) throws AtlasException {
+    public static void parseInput(String input, TaskList list) throws AtlasException {
         String[] parts;
         parts = input.split(" ", 2);
         String cmd = "";

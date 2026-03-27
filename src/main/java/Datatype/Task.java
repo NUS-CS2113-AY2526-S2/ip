@@ -21,7 +21,7 @@ public class Task {
      * @param description Description of the task.
      */
 
-    public Task (String description){
+    public Task(String description) {
         this.description = description;
         this.isDone = false;
     }
@@ -32,7 +32,7 @@ public class Task {
      * @return Description text of the task.
      */
 
-    public String getDescription(){
+    public String getDescription() {
         return this.description;
     }
 
@@ -75,7 +75,7 @@ public class Task {
      * @return "x" if the task is completed, otherwise a blank space.
      */
 
-    public String getStatusIcon(){
+    public String getStatusIcon() {
         return (isDone ? "x" : " ");
     }
 

@@ -17,14 +17,14 @@ public class ui {
                 + "todo <activity>, deadline <activity> /by <date>, event <activity> /from <start> /to <end> \n"
                 + "Input help for more commands!");
     }
-    public static void printLinebreak(){
+    public static void printLinebreak() {
         System.out.println(linebreak);
     }
-    public static void printExit(){
+    public static void printExit() {
         System.out.println("Sad to see you leave. Goodbye!");
     }
 
-    public static void printCurrentList(TaskList list){
+    public static void printCurrentList(TaskList list) {
         System.out.println("You now have " + list.getList().size() + " tasks.");
     }
 
