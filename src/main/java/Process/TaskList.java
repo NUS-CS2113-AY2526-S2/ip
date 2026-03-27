@@ -6,6 +6,7 @@ import Datatype.Deadline;
 import Datatype.Events;
 import Datatype.Task;
 import Datatype.Todo;
+import Exception.AtlasException;
 
 /**
  * Represents a list of tasks and provides methods to manage them.
@@ -37,28 +38,43 @@ public class TaskList {
     }
 
     /**
-     * Adds an Event task to the list.
+     * Adds an Event task to the list. Throws and catch error if user forgets to input all the fields.
      *
      * @param input Raw input string containing event details.
      */
 
 
-    public void addEvent(String input){
+    public void addEvent(String input) throws AtlasException {
         String[] events = input.split("/");
-        list.add(new Events(events[0].trim(), events[1], events[2]));
+        if (events.length != 3){
+            throw new AtlasException("Please follow the events format: <desc> /from <from> /to <to>");
+        }
+        try {
+            list.add(new Events(events[0].trim(), events[1], events[2]));
+        } catch (IndexOutOfBoundsException e){
+            throw new AtlasException("Please follow the events format: <desc> /from <from> /to <to>");
+        }
+
         System.out.println("Event Added: " + list.get(list.size() - 1).toString());
 
     }
 
     /**
-     * Adds a Deadline task to the list.
+     * Adds a Deadline task to the list. Throws and catch error if user forgets to input all the fields.
      *
      * @param input Raw input string containing deadline details.
      */
 
-    public void addDeadline(String input){
+    public void addDeadline(String input) throws AtlasException{
         String[] deadlines = input.split("/");
-        list.add(new Deadline(deadlines[0].trim(), deadlines[1]));
+        if (deadlines.length != 2){
+            throw new AtlasException("Please follow the deadline format: <desc> /by <by>");
+        }
+        try {
+            list.add(new Deadline(deadlines[0].trim(), deadlines[1]));
+        } catch (IndexOutOfBoundsException e){
+            throw new AtlasException("It seems you have missed out when the deadline is due.");
+        }
         System.out.println("Deadline Added: " + list.get(list.size() - 1).toString());
     }
 
@@ -105,8 +121,6 @@ public class TaskList {
      */
     public void mark(Integer index){
         list.get(index-1).markAsDone();
-        System.out.println(list.get(index-1) + " has been marked!");
-
     }
     /**
      * Unmarks a task as done.

@@ -33,7 +33,11 @@ public class Atlas {
                    ui.printExit();
                    break;
                 }
-               Parse.parseInput(input,tasklist);
+               try {
+                   Parse.parseInput(input, tasklist);
+               } catch (AtlasException e) {
+                   System.out.println(e.getMessage());
+               }
                storage.saveData(tasklist);
                ui.printLinebreak();
             }

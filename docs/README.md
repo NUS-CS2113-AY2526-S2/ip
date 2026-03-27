@@ -173,6 +173,7 @@ Searches for matching tasks.
 Gives the list of commands in the interface itself.
 
 **Format:**
+
 `help`
 
 **Example:**`help`
@@ -202,6 +203,21 @@ Sad to see you leave. Goodbye!
 ```
 
 
+---
+## Command Summary
+
+| Command   | Format | Description | Example |
+|-----------|--------|-------------|---------|
+| **todo** | `todo <description>` | Adds a simple task | `todo do homework` |
+| **deadline** | `deadline <description> /by <time>` | Adds a task with a deadline | `deadline rank up in Dota 2 /by Friday` |
+| **event** | `event <description> /from <start> /to <end>` | Adds a task with start and end time | `event team meeting /from 2pm /to 4pm` |
+| **list** | `list` | Displays all tasks | `list` |
+| **delete** | `delete <index>` | Deletes a task by index | `delete 3` |
+| **mark** | `mark <index>` | Marks a task as completed | `mark 2` |
+| **unmark** | `unmark <index>` | Marks a task as incomplete | `unmark 2` |
+| **find** | `find <keyword>` | Searches tasks by keyword | `find homework` |
+| **help** | `help` | Displays help guide | `help` |
+| **bye** | `bye` | Exits the program | `bye` |
 ---
 
 ## Notes

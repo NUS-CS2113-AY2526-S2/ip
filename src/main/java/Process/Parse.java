@@ -1,15 +1,15 @@
 package Process;
 
-/**
- * Parses user input and executes the corresponding command on the task list.
- * Supports commands such as todo, event, deadline, delete, list, find, mark, and unmark.
- */
-
 import Exception.AtlasException;
 
 import Datatype.Task;
 
 import static Dialogue.ui.printCurrentList;
+
+/**
+ * Parses user input and executes the corresponding command on the task list.
+ * Supports commands such as todo, event, deadline, delete, list, find, mark, and unmark.
+ */
 
 public class Parse {
 
@@ -47,8 +47,18 @@ public class Parse {
             printCurrentList(list);
             break;
         case "delete":
-            list.deleteTask(Integer.parseInt(args));
-            printCurrentList(list);
+            try {
+                int index = Integer.parseInt(args);
+
+                try {
+                    list.deleteTask(index);
+                    printCurrentList(list);
+                } catch (IndexOutOfBoundsException i){
+                    throw new AtlasException("That index is not defined, please try a different one.");
+                }
+            } catch (NumberFormatException e) {
+                throw new AtlasException("Index must be a valid integer.");
+            }
             break;
         case "list":
             int count = 0;
@@ -62,10 +72,31 @@ public class Parse {
             list.findTask(args);
             break;
         case "mark":
-            list.mark(Integer.parseInt(args));
+            try {
+                int index = Integer.parseInt(args);
+
+                try {
+                    list.mark(index);
+                } catch (IndexOutOfBoundsException i){
+                    throw new AtlasException("That index is not defined, please try a different one.");
+                }
+            } catch (NumberFormatException e) {
+                throw new AtlasException("Index must be a valid integer.");
+            }
             break;
+
         case "unmark":
-            list.unmark(Integer.parseInt(args));
+            try {
+                int index = Integer.parseInt(args);
+
+                try {
+                    list.unmark(index);
+                } catch (IndexOutOfBoundsException i){
+                    throw new AtlasException("That index is not defined, please try a different one.");
+                }
+            } catch (NumberFormatException e) {
+                throw new AtlasException("Index must be a valid integer.");
+            }
             break;
         case "help":
             TaskList.printHelp();

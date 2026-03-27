@@ -1,5 +1,10 @@
 package Datatype;
 
+/**
+ * Todo
+ * The most simple type do data recorded.
+ */
+
 public class Todo extends Task {
     protected String by;
 

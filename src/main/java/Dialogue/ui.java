@@ -3,6 +3,7 @@ package Dialogue;
 import Process.TaskList;
 
 public class ui {
+
     private static final String linebreak = "◆ ───────────────────────────── ◆";
     public static void printIntroduction(){
         String logo =
@@ -26,4 +27,5 @@ public class ui {
     public static void printCurrentList(TaskList list){
         System.out.println("You now have " + list.getList().size() + " tasks.");
     }
+
 }
