@@ -1,0 +1,4 @@
+T | 0 | read book
+T | 1 | buy groceries
+T | 0 | test task
+E | 0 | class | 2020-01-01T18:00 | 2020-01-01T18:01
