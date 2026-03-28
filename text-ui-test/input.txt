@@ -1,0 +1,6 @@
+todo read a book
+deadline return book /by 2026-06-06 1800
+event project meeting /from 2026-08-06 1400 /to 2026-08-06 1600
+list
+mark 1
+bye
