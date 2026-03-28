@@ -1,30 +1,50 @@
-# Duke User Guide
+# Friday User Guide
 
-// Update the title above to match the actual product name
+Friday is a simple chatbot that helps you manage your tasks.
 
-// Product screenshot goes here
+## Quick Start
 
-// Product intro goes here
+1. Make sure Java is installed.
+2. Start Friday.
+3. Type a command and press Enter.
+4. Type `bye` to exit.
 
-## Adding deadlines
+## Features
 
-// Describe the action and its outcome.
+### View all tasks
+Use `list` to show all tasks.
 
-// Give examples of usage
+### Add a todo
+Use `todo <description>`
 
-Example: `keyword (optional arguments)`
+Example: `todo read book`
 
-// A description of the expected outcome goes here
+### Add a deadline
+Use `deadline <description> /by <date>`
 
-```
-expected output
-```
+Example: `deadline submit report /by Friday`
 
-## Feature ABC
+### Add an event
+Use `event <description> /from <start> /to <end>`
 
-// Feature details
+Example: `event project meeting /from 2pm /to 4pm`
 
+### Mark a task as done
+Use `mark <task number>`
 
-## Feature XYZ
+Example: `mark 2`
 
-// Feature details
+### Unmark a task
+Use `unmark <task number>`
+
+Example: `unmark 2`
+
+### Delete a task
+Use `delete <task number>`
+
+Example: `delete 3`
+
+### Find tasks by keyword
+Use `find <keyword>`
+
+Example: `find report`
