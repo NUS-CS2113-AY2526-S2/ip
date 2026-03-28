@@ -1,17 +1,18 @@
-# IDEA files
-/.idea/
-/out/
-/*.iml
-
-# Gradle build files
-/.gradle/
-/build/
-src/main/resources/docs/
-
-# MacOS custom attributes files created by Finder
-.DS_Store
+# IDE files
+.idea/
 *.iml
-bin/
+out/
 
-/text-ui-test/ACTUAL.TXT
-text-ui-test/EXPECTED-UNIX.TXT
+# Compiled files
+*.class
+src/main/java/*.class
+
+# Build artifacts
+*.jar
+
+# User data
+data/
+
+# Temporary files
+dir
+manifest.txt
