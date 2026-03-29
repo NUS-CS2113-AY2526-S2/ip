@@ -1,0 +1,41 @@
+todo task 1
+deadline task 2 /by time
+event task 3 /from time 1 /to time 2
+list
+todo task 1
+deadline task 2 /by time
+event task 3 /from time 1 /to time 2
+mark 0
+mark 4
+mark 1
+list
+mark 1
+unmark 1
+list
+invalid request
+todo
+deadline
+deadline missing due time
+event
+event missing time frame
+mark
+unmark notANumber
+deadline task 4      /by            spaces
+list
+event task 5 /from       spaces        /to         more     spaces
+list
+delete 1
+list
+delete 2
+list
+delete 2
+list
+todo read book
+deadline book things /by then
+event bookplace /from now /to then
+find
+find non-existent
+find task
+find book
+find more than 1 keyword
+bye
