@@ -1,0 +1,20 @@
+list
+todo 
+todo Buy groceries
+todo Finish homework
+deadline Submit assignment /by 2026-02-10
+deadline InvalidDeadline /by 
+event Team meeting /from 10:00 /to 12:00
+event BadEvent /from 10:00 
+mark 2
+mark 5
+delete 1
+delete 2
+list
+unmark 1
+mark
+list
+find groceries
+find book
+find meeting
+bye
