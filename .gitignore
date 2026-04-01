@@ -15,3 +15,12 @@ bin/
 
 /text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
+
+*.class
+
+# Exclude compiled artifacts
+*.jar
+
+# Exclude local data created by John
+data/
+src/main/java/META-INF/MANIFEST.MF
