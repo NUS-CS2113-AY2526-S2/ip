@@ -1,0 +1,3 @@
+T | 0 | join sports club
+D | 0 | weekly quiz | 2026-03-09T21:00
+E | 1 | Countdown to end of 2027 | 2026-04-03T00:00 | 2027-12-31T23:59
